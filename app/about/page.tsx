@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AlumniSpotlight from "@/components/AlumniSpotlight";
 
 export const metadata: Metadata = {
   title: "About Us | Universal Central School",
@@ -104,7 +104,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Right Column: 3D Perspective Hero Image Placeholder */}
+          {/* Right Column: 3D Perspective Heritage Composition */}
           <div className="relative mx-auto h-[360px] sm:h-[420px] md:h-[480px] w-full max-w-[580px] [perspective:1400px]">
             {/* Floating Founded Year Badge */}
             <div className="absolute right-1 sm:right-3 top-1 sm:top-2 z-30 animate-[float_5s_ease-in-out_infinite] rounded-2xl border border-[var(--ucs-border)] bg-[var(--ucs-3d-anchor-bg)] px-3.5 py-2.5 sm:px-5 sm:py-4 shadow-[var(--ucs-shadow-lg)] backdrop-blur-xl">
@@ -114,15 +114,31 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Primary Hero Placeholder Image */}
+            {/* Primary 3D Heritage Crest Card */}
             <div className="absolute left-[3%] top-[8%] h-[260px] sm:h-[330px] md:h-[400px] w-[90%] rotate-[-3deg] transform-gpu overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border-2 border-[var(--ucs-3d-photo-border)] bg-[var(--ucs-3d-photo-frame)] p-1.5 shadow-[var(--ucs-shadow-hero)] transition duration-700 hover:rotate-0 hover:scale-[1.01] [transform-style:preserve-3d]">
-              <PhotoPlaceholder
-                title="PHOTO NEEDED — Campus Architecture & Grounds"
-                subtitle="Wide horizontal landscape of the Universal Central School campus and building entrance"
-                specs="16:10 Landscape · 4K / High Res"
-                theme="auto"
-                className="h-full w-full"
-              />
+              <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[1.65rem] sm:rounded-[2.1rem] bg-gradient-to-br from-[#0B1B3D] via-[#0D214D] to-[#060E20] p-6 text-center text-white">
+                <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#D4A853]/15 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-[#1D4ED8]/15 blur-3xl" />
+                <div className="relative mb-4 h-20 w-20 sm:h-24 sm:w-24 overflow-hidden rounded-2xl border border-[#D4A853]/40 bg-white p-2 shadow-xl">
+                  <Image
+                    src="/ucs-logo.png"
+                    alt="Universal Central School crest"
+                    fill
+                    priority
+                    sizes="96px"
+                    className="object-contain p-1.5"
+                  />
+                </div>
+                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#DFB76C]">
+                  Established 1994
+                </p>
+                <p className="mt-2 text-lg sm:text-2xl font-semibold tracking-tight text-white">
+                  Universal Central School
+                </p>
+                <p className="mt-1.5 text-xs sm:text-sm text-white/65">
+                  Nursery to Grade VII · Mahabubnagar
+                </p>
+              </div>
             </div>
 
             {/* Floating Glass Highlight Card */}
@@ -178,8 +194,8 @@ export default function AboutPage() {
           {/* Timeline Milestones */}
           <div className="mt-12 sm:mt-16 md:mt-20 space-y-10 sm:space-y-16">
             {/* Milestone 1: 1994 */}
-            <div className="grid items-center gap-8 sm:gap-10 rounded-[2rem] sm:rounded-[2.5rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 md:p-12 shadow-sm transition duration-500 hover:border-[#1A3674]/40 hover:shadow-xl lg:grid-cols-2">
-              <div>
+            <div className="rounded-[2rem] sm:rounded-[2.5rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 md:p-12 shadow-sm transition duration-500 hover:border-[#1A3674]/40 hover:shadow-xl">
+              <div className="max-w-3xl">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#1A3674]/20 bg-[#1A3674]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#1A3674] dark:text-[#92A7CC]">
                   Foundation Milestone
                 </div>
@@ -198,28 +214,29 @@ export default function AboutPage() {
                   <span>Foundational classes & values-first environment</span>
                 </div>
               </div>
-
-              <div>
-                <PhotoPlaceholder
-                  title="PHOTO NEEDED — UCS First Campus / Foundation Days (1994)"
-                  subtitle="Archival photograph of the school's opening or original classroom setup"
-                  specs="4:3 Ratio · Archival Scan / B&W or Color"
-                  theme="auto"
-                  className="min-h-[240px] sm:min-h-[280px]"
-                />
-              </div>
             </div>
 
             {/* Milestone 2: Growth & Co-Curriculars */}
             <div className="grid items-center gap-8 sm:gap-10 rounded-[2rem] sm:rounded-[2.5rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 md:p-12 shadow-sm transition duration-500 hover:border-[var(--ucs-gold)] hover:shadow-xl lg:grid-cols-2">
               <div className="order-2 lg:order-1">
-                <PhotoPlaceholder
-                  title="PHOTO NEEDED — Growth Era: Early Sports & Cultural Events"
-                  subtitle="Photograph showcasing early annual days, karate demonstrations, or dance performances"
-                  specs="16:9 or 4:3 Ratio · Color Scan"
-                  theme="auto"
-                  className="min-h-[240px] sm:min-h-[280px]"
-                />
+                <div className="relative mx-auto w-full max-w-sm sm:max-w-md aspect-[3/4] overflow-hidden rounded-[1.75rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card-depth)] shadow-lg">
+                  <Image
+                    src="/images/ucs/historical-flag-hoisting-early-years.webp"
+                    alt="Historical flag-hoisting ceremony during the early growth years at Universal Central School"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 448px"
+                    className="object-cover object-center"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="inline-block rounded-full border border-[#D4A853]/40 bg-[#0B1B3D]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#DFB76C] backdrop-blur-md">
+                      Early Years Archive
+                    </span>
+                    <p className="mt-1.5 text-xs sm:text-sm font-medium text-white">
+                      Flag-hoisting ceremony from the school&apos;s earlier years.
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div className="order-1 lg:order-2">
@@ -265,13 +282,24 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <PhotoPlaceholder
-                  title="PHOTO NEEDED — Contemporary Campus Gathering"
-                  subtitle="Photograph of the full school assembly, modern campus courtyard, or student group"
-                  specs="16:9 Landscape · High Resolution"
-                  theme="auto"
-                  className="min-h-[240px] sm:min-h-[280px]"
-                />
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card-depth)] shadow-lg">
+                  <Image
+                    src="/images/ucs/school-assembly-students-saluting.webp"
+                    alt="Students saluting during the contemporary morning assembly at Universal Central School"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="inline-block rounded-full border border-[#D4A853]/40 bg-[#0B1B3D]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#DFB76C] backdrop-blur-md">
+                      Morning Assembly
+                    </span>
+                    <p className="mt-1.5 text-xs sm:text-sm font-medium text-white">
+                      Students gathered in daily assembly at Universal Central School.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -297,38 +325,14 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            {/* Clear administrative review notice badge */}
             <div className="inline-flex self-start sm:self-auto items-center gap-2 rounded-full border border-[#D4A853]/40 bg-[#D4A853]/10 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium text-[#DFB76C]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#D4A853]" />
-              <span>Draft message for administrative review</span>
+              <span>Office of the Principal</span>
             </div>
           </div>
 
-          <div className="grid items-center gap-8 lg:gap-12 lg:grid-cols-12">
-            {/* Left: Portrait Placeholder */}
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md">
-                <PhotoPlaceholder
-                  title="PHOTO NEEDED — Principal portrait"
-                  subtitle="Formal professional portrait of the School Principal"
-                  specs="4:5 Vertical Portrait · Studio / Campus Setting"
-                  theme="dark"
-                  className="min-h-[340px] sm:min-h-[400px] md:min-h-[460px]"
-                />
-
-                <div className="mt-3.5 sm:mt-4 rounded-xl sm:rounded-2xl border border-white/10 bg-white/5 p-3.5 sm:p-4 text-center backdrop-blur-md">
-                  <p className="text-xs sm:text-sm font-semibold tracking-wide text-white">
-                    Principal
-                  </p>
-                  <p className="text-[11px] sm:text-xs text-white/50">
-                    Universal Central School, Mahabubnagar
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Draft Educational Note */}
-            <div className="rounded-[2rem] sm:rounded-[2.5rem] border border-[#D4A853]/25 bg-white/[0.04] p-6 sm:p-8 backdrop-blur-xl lg:col-span-7 lg:p-12">
+          <div className="mx-auto max-w-5xl">
+            <div className="rounded-[2rem] sm:rounded-[2.5rem] border border-[#D4A853]/25 bg-white/[0.04] p-6 sm:p-10 backdrop-blur-xl lg:p-14">
               <div className="text-3xl sm:text-4xl text-[#DFB76C] opacity-80">“</div>
 
               <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg leading-relaxed text-white/85">
@@ -364,10 +368,7 @@ export default function AboutPage() {
                   Office of the Principal
                 </p>
                 <p className="text-[10px] sm:text-xs uppercase tracking-widest text-[#DFB76C]">
-                  Universal Central School
-                </p>
-                <p className="mt-2 text-[10px] sm:text-[11px] text-white/45 italic">
-                  {"// Note for administration: This draft will be updated with the Principal’s approved text and signature."}
+                  Universal Central School, Mahabubnagar
                 </p>
               </div>
             </div>
@@ -491,46 +492,61 @@ export default function AboutPage() {
                 Moments in our history.
               </h2>
             </div>
-            <p className="max-w-md text-xs sm:text-sm leading-5 sm:leading-relaxed text-white/50">
-              A curated photographic record of three decades of learning,
-              community milestones, and student memories. Archival photographs
-              are currently being collected from our records.
+            <p className="max-w-md text-xs sm:text-sm leading-5 sm:leading-6 text-white/60">
+              Preserved moments from Universal Central School&apos;s earlier years,
+              student gatherings, and school celebrations.
             </p>
           </div>
 
-          {/* Archival Grid of PhotoPlaceholders */}
-          <div className="mt-10 sm:mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <PhotoPlaceholder
-              title="PHOTO NEEDED — Old School Photograph"
-              subtitle="Early archival photograph of students and the original school premises"
-              specs="4:3 Ratio · Archival / B&W"
-              theme="dark"
-              className="min-h-[260px] sm:min-h-[320px] md:min-h-[360px]"
-            />
+          {/* Archival Collection */}
+          <div className="mt-10 sm:mt-16 grid gap-6 sm:grid-cols-2">
+            <article className="group overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.04] shadow-2xl backdrop-blur-xl transition duration-500 hover:border-[#D4A853]/40">
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#08142C]">
+                <Image
+                  src="/images/ucs/historical-student-gathering-early-years.webp"
+                  alt="Archival photograph of a student gathering during Universal Central School's earlier years"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover object-center transition duration-700 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/85 via-transparent to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full border border-[#D4A853]/40 bg-[#0B1B3D]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#DFB76C] backdrop-blur-md">
+                  Old School Photograph
+                </span>
+              </div>
+              <div className="p-5 sm:p-7">
+                <h3 className="text-lg sm:text-xl font-semibold text-white">
+                  Early Student Gathering
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/65">
+                  Students gathered together in an earlier school setting at Universal Central School.
+                </p>
+              </div>
+            </article>
 
-            <PhotoPlaceholder
-              title="PHOTO NEEDED — Early Campus"
-              subtitle="The campus grounds and classroom blocks during the early foundation years"
-              specs="4:3 Ratio · Historical"
-              theme="dark"
-              className="min-h-[260px] sm:min-h-[320px] md:min-h-[360px]"
-            />
-
-            <PhotoPlaceholder
-              title="PHOTO NEEDED — Historical Milestone"
-              subtitle="Early Annual Sports Day, celebration, or landmark school event"
-              specs="4:3 Ratio · Event Photography"
-              theme="dark"
-              className="min-h-[260px] sm:min-h-[320px] md:min-h-[360px]"
-            />
-
-            <PhotoPlaceholder
-              title="PHOTO NEEDED — Old Staff & Student Assembly"
-              subtitle="Early faculty group photograph or morning school assembly in progress"
-              specs="4:3 Ratio · Staff / Assembly"
-              theme="dark"
-              className="min-h-[260px] sm:min-h-[320px] md:min-h-[360px]"
-            />
+            <article className="group overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.04] shadow-2xl backdrop-blur-xl transition duration-500 hover:border-[#D4A853]/40">
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#08142C]">
+                <Image
+                  src="/images/ucs/historical-school-day-celebrations-2006.webp"
+                  alt="Universal Central School Day Celebrations 2006 archival photograph"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover object-center transition duration-700 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/85 via-transparent to-transparent" />
+                <span className="absolute left-4 top-4 rounded-full border border-[#D4A853]/40 bg-[#0B1B3D]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#DFB76C] backdrop-blur-md">
+                  2006 Milestone
+                </span>
+              </div>
+              <div className="p-5 sm:p-7">
+                <h3 className="text-lg sm:text-xl font-semibold text-white">
+                  School Day Celebrations 2006
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/65">
+                  Archival photograph from the 2006 School Day Celebrations at Universal Central School.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -613,6 +629,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* =========================================================
+          6B. ALUMNI & LEGACY SPOTLIGHT
+      ========================================================= */}
+      <AlumniSpotlight id="alumni" sectionClassName="bg-[var(--ucs-bg-page)]" />
 
       {/* =========================================================
           7. CALL TO ACTION (CTA — Adaptive Banner Card)

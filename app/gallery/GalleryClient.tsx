@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 
 type GalleryCategory = "all" | "campus" | "activities" | "achievements";
 
@@ -13,10 +12,9 @@ interface GalleryItem {
   id: string;
   title: string;
   category: GalleryCategory;
-  src?: string;
-  placeholderSpecs?: string;
-  placeholderSubtitle?: string;
+  src: string;
   caption: string;
+  objectPosition?: string;
 }
 
 const GALLERY_ITEMS: GalleryItem[] = [
@@ -33,6 +31,50 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "campus",
     src: "/classroom.jpeg",
     caption: "Engaged students during active classroom instruction and collaborative group study.",
+  },
+  {
+    id: "computer-lab",
+    title: "Computer Laboratory Session",
+    category: "campus",
+    src: "/images/ucs/computer-lab-students-using-computers.webp",
+    caption: "Students practicing computing and digital skills at desktop workstations in the computer lab.",
+  },
+  {
+    id: "science-lab-anatomical",
+    title: "Science Lab — Anatomical Model",
+    category: "campus",
+    src: "/images/ucs/science-lab-anatomical-model-demonstration.webp",
+    caption: "Students examining an anatomical teaching model during a practical science laboratory session.",
+  },
+  {
+    id: "science-lab-flower",
+    title: "Science Lab — Flower Structure Model",
+    category: "campus",
+    src: "/images/ucs/science-lab-flower-model-demonstration.webp",
+    caption: "Students exploring botany concepts using a flower structure teaching model in the science lab.",
+  },
+  {
+    id: "science-lab-respiratory",
+    title: "Science Lab — Respiratory System",
+    category: "campus",
+    src: "/images/ucs/science-lab-respiratory-system-demonstration-portrait-alternative.webp",
+    caption: "Students demonstrating a respiratory system model during classroom science instruction.",
+    objectPosition: "object-[50%_22%]",
+  },
+  {
+    id: "science-lab-skeleton",
+    title: "Science Lab — Human Skeleton",
+    category: "campus",
+    src: "/images/ucs/science-lab-skeleton-demonstration.webp",
+    caption: "Students studying human skeletal structure with a full-scale laboratory model.",
+    objectPosition: "object-[50%_25%]",
+  },
+  {
+    id: "morning-assembly",
+    title: "Morning School Assembly",
+    category: "activities",
+    src: "/images/ucs/school-assembly-students-saluting.webp",
+    caption: "Students gathered in uniform rows during the daily morning school assembly.",
   },
   {
     id: "student-activity",
@@ -82,22 +124,6 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: "achievements",
     src: "/achievements/pillalamari-balotsavam-2.jpg",
     caption: "Cultural performance showcase celebrating Telugu literary recitation and team choreography.",
-  },
-  {
-    id: "annual-day-placeholder",
-    title: "Annual Day & Cultural Celebrations",
-    category: "activities",
-    placeholderSpecs: "16:9 Landscape · Archive Collection",
-    placeholderSubtitle: "Official stage photographs from the upcoming Annual Day festival",
-    caption: "Annual cultural day celebrations featuring student dance and drama showcases (Incoming Archive).",
-  },
-  {
-    id: "science-exhibition-placeholder",
-    title: "Science & Project Exhibition",
-    category: "campus",
-    placeholderSpecs: "4:3 Ratio · Lab & Project Models",
-    placeholderSubtitle: "Photographs of student models and demonstrations during the annual science day",
-    caption: "Student science and math exhibitions demonstrating working physical models (Incoming Archive).",
   },
 ];
 
@@ -184,64 +210,41 @@ export default function GalleryPage() {
             ))}
           </div>
 
-          {/* Grid of Actual Images and Clear Placeholders */}
+          {/* Gallery Photo Grid */}
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredItems.map((item) => {
-              if (item.src) {
-                return (
-                  <div
-                    key={item.id}
-                    onClick={() => setLightboxImage(item)}
-                    className="group relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-[var(--ucs-gold)] hover:shadow-xl"
-                  >
-                    <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
-                      <Image
-                        src={item.src}
-                        alt={item.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#060E20]/80 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition duration-300" />
-                      <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white/80 backdrop-blur-md transition group-hover:scale-110 group-hover:bg-[var(--ucs-gold)] group-hover:text-[#0B1733]">
-                        <span className="text-sm">⤢</span>
-                      </div>
-                    </div>
-
-                    <div className="p-4 sm:p-5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
-                        {item.category.toUpperCase()}
-                      </p>
-                      <h3 className="mt-1 text-base sm:text-lg font-semibold text-[var(--ucs-text-primary)]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs text-[var(--ucs-text-muted)] line-clamp-2">
-                        {item.caption}
-                      </p>
-                    </div>
-                  </div>
-                );
-              }
-
-              // Explicit Placeholder for items being assembled from school records
-              return (
-                <div
-                  key={item.id}
-                  className="rounded-[1.75rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-4 shadow-sm"
-                >
-                  <PhotoPlaceholder
-                    title={item.title}
-                    subtitle={item.placeholderSubtitle}
-                    specs={item.placeholderSpecs}
-                    theme="auto"
-                    className="min-h-[220px]"
+            {filteredItems.map((item) => (
+              <div
+                key={item.id}
+                onClick={() => setLightboxImage(item)}
+                className="group relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-[var(--ucs-gold)] hover:shadow-xl"
+              >
+                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
+                  <Image
+                    src={item.src}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={`object-cover ${item.objectPosition || "object-center"} transition duration-700 group-hover:scale-105`}
                   />
-                  <div className="mt-3 px-1">
-                    <p className="text-xs text-[var(--ucs-text-muted)]">{item.caption}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#060E20]/80 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition duration-300" />
+                  <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white/80 backdrop-blur-md transition group-hover:scale-110 group-hover:bg-[var(--ucs-gold)] group-hover:text-[#0B1733]">
+                    <span className="text-sm">⤢</span>
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="p-4 sm:p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                    {item.category.toUpperCase()}
+                  </p>
+                  <h3 className="mt-1 text-base sm:text-lg font-semibold text-[var(--ucs-text-primary)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-[var(--ucs-text-muted)] line-clamp-2">
+                    {item.caption}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

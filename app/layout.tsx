@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ChatAssistant from "@/components/ChatAssistant";
+import IntroSplash from "@/components/IntroSplash";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,6 +46,14 @@ export default function RootLayout({
                   } else {
                     document.documentElement.classList.remove('dark');
                   }
+                  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  var seen = sessionStorage.getItem('ucs-intro-seen');
+                  if (!seen && !reduced) {
+                    document.documentElement.setAttribute('data-ucs-intro', 'active');
+                    setTimeout(function() {
+                      document.documentElement.removeAttribute('data-ucs-intro');
+                    }, 2600);
+                  }
                 } catch (e) {}
               })();
             `,
@@ -53,6 +62,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
         <ThemeProvider>
+          <IntroSplash />
           {children}
           <ChatAssistant />
         </ThemeProvider>

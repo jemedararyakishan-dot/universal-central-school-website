@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AlumniSpotlight from "@/components/AlumniSpotlight";
+import LifeShowcaseCarousel from "@/components/LifeShowcaseCarousel";
 
 export default function Home() {
   return (
@@ -175,6 +177,85 @@ export default function Home() {
       </section>
 
       {/* =========================================================
+          FEATURED STORY: PROUD UCS ALUMNA
+      ========================================================= */}
+      <AlumniSpotlight
+        layout="homepage"
+        readMoreHref="/alumni"
+        sectionClassName="bg-[var(--ucs-bg-page)]"
+      />
+
+      {/* =========================================================
+          FEATURED CAROUSEL: LIFE BEYOND THE CLASSROOM
+      ========================================================= */}
+      <LifeShowcaseCarousel topPadded={false} />
+
+      {/* =========================================================
+          SECTION 03: CLASSROOM — ARCHITECTURAL DEPTH
+      ========================================================= */}
+      <section className="relative overflow-hidden bg-[var(--ucs-bg-page)] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 transition-colors duration-300">
+
+        <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[var(--ucs-glow-gold)] blur-[120px]" />
+        <div className="pointer-events-none absolute -left-40 bottom-10 h-96 w-96 rounded-full bg-[var(--ucs-glow-blue)] blur-[120px]" />
+
+        <div className="mx-auto grid max-w-7xl items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
+
+          <div className="relative h-[300px] sm:h-[400px] md:h-[480px] [perspective:1200px]">
+
+            <div className="absolute inset-0 overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] border-2 border-[var(--ucs-3d-photo-border)] bg-[var(--ucs-3d-photo-frame)] p-1.5 shadow-[var(--ucs-shadow-md)] transition duration-700 hover:rotate-y-2">
+              <div className="relative h-full w-full overflow-hidden rounded-[1.45rem] sm:rounded-[1.65rem]">
+                <Image
+                  src="/classroom.jpeg"
+                  alt="Students learning in a Universal Central School classroom"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/80 via-transparent to-transparent" />
+              </div>
+            </div>
+
+            {/* Floating focal badge */}
+            <div className="absolute -bottom-5 sm:-bottom-7 right-2 sm:right-6 md:right-8 rounded-2xl sm:rounded-3xl border border-[var(--ucs-border)] bg-[var(--ucs-3d-anchor-bg)] p-4 sm:p-6 shadow-2xl backdrop-blur-xl">
+              <p className="text-3xl sm:text-4xl font-semibold text-[#DFB76C]">01</p>
+              <p className="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/70">
+                Classroom
+              </p>
+            </div>
+
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--ucs-gold-text)]">
+              The classroom
+            </p>
+
+            <h2 className="mt-4 sm:mt-5 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
+              Where ideas
+              <br />
+              <span className="text-[var(--ucs-heading-gradient-via)]">take shape.</span>
+            </h2>
+
+            <p className="mt-6 sm:mt-8 max-w-xl text-sm sm:text-base md:text-lg leading-6 sm:leading-8 text-[var(--ucs-text-secondary)]">
+              Every classroom is a starting point — a space for questions,
+              conversations, discovery and the development of strong
+              fundamentals.
+            </p>
+
+            <Link
+              href="/academics"
+              className="mt-8 sm:mt-10 inline-flex items-center justify-center rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-[var(--ucs-text-primary)] transition hover:bg-[#D4A853] hover:text-[#0B1733] hover:border-[#D4A853]"
+            >
+              Explore Academics
+              <span className="ml-4">↗</span>
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
+      {/* =========================================================
           SECTION 01: ABOUT
       ========================================================= */}
       <section id="about" className="relative bg-[var(--ucs-bg-page)] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 transition-colors duration-300">
@@ -302,71 +383,6 @@ export default function Home() {
             ))}
 
           </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          SECTION 03: CLASSROOM — ARCHITECTURAL DEPTH
-      ========================================================= */}
-      <section className="relative overflow-hidden bg-[var(--ucs-bg-page)] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 transition-colors duration-300">
-
-        <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[var(--ucs-glow-gold)] blur-[120px]" />
-        <div className="pointer-events-none absolute -left-40 bottom-10 h-96 w-96 rounded-full bg-[var(--ucs-glow-blue)] blur-[120px]" />
-
-        <div className="mx-auto grid max-w-7xl items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
-
-          <div className="relative h-[300px] sm:h-[400px] md:h-[480px] [perspective:1200px]">
-
-            <div className="absolute inset-0 overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] border-2 border-[var(--ucs-3d-photo-border)] bg-[var(--ucs-3d-photo-frame)] p-1.5 shadow-[var(--ucs-shadow-md)] transition duration-700 hover:rotate-y-2">
-              <div className="relative h-full w-full overflow-hidden rounded-[1.45rem] sm:rounded-[1.65rem]">
-                <Image
-                  src="/classroom.jpeg"
-                  alt="Students learning in a Universal Central School classroom"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/80 via-transparent to-transparent" />
-              </div>
-            </div>
-
-            {/* Floating focal badge */}
-            <div className="absolute -bottom-5 sm:-bottom-7 right-2 sm:right-6 md:right-8 rounded-2xl sm:rounded-3xl border border-[var(--ucs-border)] bg-[var(--ucs-3d-anchor-bg)] p-4 sm:p-6 shadow-2xl backdrop-blur-xl">
-              <p className="text-3xl sm:text-4xl font-semibold text-[#DFB76C]">01</p>
-              <p className="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/70">
-                Classroom
-              </p>
-            </div>
-
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--ucs-gold-text)]">
-              The classroom
-            </p>
-
-            <h2 className="mt-4 sm:mt-5 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
-              Where ideas
-              <br />
-              <span className="text-[var(--ucs-heading-gradient-via)]">take shape.</span>
-            </h2>
-
-            <p className="mt-6 sm:mt-8 max-w-xl text-sm sm:text-base md:text-lg leading-6 sm:leading-8 text-[var(--ucs-text-secondary)]">
-              Every classroom is a starting point — a space for questions,
-              conversations, discovery and the development of strong
-              fundamentals.
-            </p>
-
-            <Link
-              href="/academics"
-              className="mt-8 sm:mt-10 inline-flex items-center justify-center rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-[var(--ucs-text-primary)] transition hover:bg-[#D4A853] hover:text-[#0B1733] hover:border-[#D4A853]"
-            >
-              Explore Academics
-              <span className="ml-4">↗</span>
-            </Link>
-          </div>
-
         </div>
       </section>
 

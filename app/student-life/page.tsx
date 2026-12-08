@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 
 export const metadata: Metadata = {
   title: "Student Life & Campus | Universal Central School",
@@ -42,38 +41,30 @@ const CO_CURRICULARS = [
   },
 ];
 
-const CAMPUS_FACILITIES = [
+const SCIENCE_LAB_GALLERY = [
   {
-    title: "Computer Lab",
-    subtitle: "Practical Digital Foundations",
-    description:
-      "A dedicated, teacher-guided computer learning environment where students practice fundamental computing, keyboard skills, logic building, and software literacy.",
-    specs: "Dedicated Computer Facility · Supervised Sessions",
-    hasRealImage: false,
+    src: "/images/ucs/science-lab-anatomical-model-demonstration.webp",
+    title: "Anatomical Model Demonstration",
+    alt: "Universal Central School students demonstrating an anatomical excretory system model in the science laboratory",
+    aspect: "aspect-[16/9]",
   },
   {
-    title: "Science Laboratory",
-    subtitle: "Observation & Hands-on Experiments",
-    description:
-      "A safe, practical space equipped for basic scientific demonstrations, specimens, charts, and models that make textbook concepts tangible and real.",
-    specs: "Practical Science Lab · Demonstration Tables",
-    hasRealImage: false,
+    src: "/images/ucs/science-lab-flower-model-demonstration.webp",
+    title: "Flower Structure Model Demonstration",
+    alt: "Universal Central School students explaining a flower structure model in the science laboratory",
+    aspect: "aspect-[16/9]",
   },
   {
-    title: "Playground & Assembly Courtyard",
-    subtitle: "Outdoor Activity & Drills",
-    description:
-      "Spacious open-air grounds for morning school assembly, physical education drills, sports matches, karate sessions, and active recess play.",
-    specs: "Open Play Grounds · Assembly Grounds",
-    hasRealImage: false,
+    src: "/images/ucs/science-lab-respiratory-system-demonstration-portrait-alternative.webp",
+    title: "Respiratory System Demonstration",
+    alt: "Universal Central School students demonstrating a human respiratory system model in the science laboratory",
+    aspect: "aspect-[3/4]",
   },
   {
-    title: "Safe & Secure Campuses",
-    subtitle: "Mettugadda & Sri Ramakrishna Colony",
-    description:
-      "Two welcoming locations in Mahabubnagar providing well-ventilated classrooms, round-the-clock CCTV surveillance, clean drinking water, and caring supervision.",
-    specs: "Two Branch Locations · CCTV Monitored",
-    hasRealImage: true,
+    src: "/images/ucs/science-lab-skeleton-demonstration.webp",
+    title: "Human Skeleton Demonstration",
+    alt: "Universal Central School students studying and pointing to a human skeleton model in the science laboratory",
+    aspect: "aspect-[3/4]",
   },
 ];
 
@@ -223,6 +214,45 @@ export default function StudentLifePage() {
               </div>
             ))}
           </div>
+
+          {/* Sports & Physical Activities Feature Card */}
+          <div
+            id="sports"
+            className="mt-8 sm:mt-10 overflow-hidden rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 md:p-10 shadow-md transition duration-500 hover:border-[var(--ucs-gold)] hover:shadow-xl"
+          >
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <span className="inline-flex rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                  Play &amp; Coordination
+                </span>
+
+                <h3 className="mt-4 text-2xl sm:text-3xl font-semibold text-[var(--ucs-text-primary)]">
+                  Sports &amp; Physical Activities
+                </h3>
+
+                <p className="mt-3.5 text-xs sm:text-sm md:text-base leading-relaxed text-[var(--ucs-text-secondary)]">
+                  Structured outdoor activities and cone-based movement drills help young learners develop physical coordination, agility, balance, and teamwork through active, play-based learning in the school courtyard.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-card-depth)]">
+                  <Image
+                    src="/images/ucs/facilities/sports-ground-cone-coordination-activity.webp"
+                    alt="Universal Central School students participating in a cone-based coordination and physical play activity"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-center"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/75 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 text-white">
+                    <p className="text-xs font-semibold">Outdoor Agility &amp; Coordination</p>
+                    <p className="text-[10px] text-white/75">Active play-based physical movement in the school courtyard</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -246,82 +276,216 @@ export default function StudentLifePage() {
           </div>
 
           <div className="mt-12 sm:mt-16 grid gap-6 sm:grid-cols-2">
-            {CAMPUS_FACILITIES.map((fac) => {
-              if (fac.hasRealImage) {
-                return (
-                  <div
-                    key={fac.title}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 shadow-md transition duration-500 hover:border-[var(--ucs-gold)]"
-                  >
-                    <div>
-                      <span className="inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                        Campus Location
+            {/* 1. Flagship Facility: Library */}
+            <div className="sm:col-span-2 group relative overflow-hidden rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 md:p-10 shadow-md transition duration-500 hover:border-[var(--ucs-gold)] hover:shadow-xl">
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--ucs-gold)]" />
+                    Flagship Facility
+                  </span>
+
+                  <h3 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-semibold text-[var(--ucs-text-primary)]">
+                    Library
+                  </h3>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                    Reading, Reflection &amp; Quiet Study
+                  </p>
+
+                  <p className="mt-4 text-xs sm:text-sm md:text-base leading-relaxed text-[var(--ucs-text-secondary)]">
+                    The school library offers a calm, focused environment dedicated to reading and thoughtful study. Designed to nurture early curiosity, comprehension, and independent learning habits, it encourages students to engage deeply with books and ideas beyond daily textbooks.
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-[var(--ucs-border-subtle)] pt-5">
+                    <li className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ucs-text-secondary)]">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--ucs-gold-badge-bg)] text-[var(--ucs-gold-text)] font-bold text-[10px]">
+                        ✓
                       </span>
+                      <span>Quiet, structured setting for reading and study</span>
+                    </li>
+                    <li className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ucs-text-secondary)]">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--ucs-gold-badge-bg)] text-[var(--ucs-gold-text)] font-bold text-[10px]">
+                        ✓
+                      </span>
+                      <span>Supports vocabulary, comprehension, and curiosity</span>
+                    </li>
+                    <li className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--ucs-text-secondary)]">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--ucs-gold-badge-bg)] text-[var(--ucs-gold-text)] font-bold text-[10px]">
+                        ✓
+                      </span>
+                      <span>Encourages lifelong reading habits from early grades</span>
+                    </li>
+                  </ul>
+                </div>
 
-                      <h3 className="mt-4 text-2xl font-semibold text-[var(--ucs-text-primary)]">
-                        {fac.title}
-                      </h3>
-                      <p className="text-xs uppercase tracking-wider text-[var(--ucs-gold-text)] mt-1">
-                        {fac.subtitle}
-                      </p>
-
-                      <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-[var(--ucs-text-secondary)]">
-                        {fac.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 relative h-48 sm:h-56 w-full overflow-hidden rounded-2xl border border-[var(--ucs-border)]">
-                      <Image
-                        src="/school.png"
-                        alt="Universal Central School campus grounds"
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/80 via-transparent to-transparent" />
-                      <div className="absolute bottom-3 left-4 text-white">
-                        <p className="text-xs font-semibold">Mahabubnagar, Telangana</p>
-                        <p className="text-[10px] text-white/70">Mettugadda & Sri Ramakrishna Colony</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
-
-              return (
-                <div
-                  key={fac.title}
-                  className="group relative flex flex-col justify-between rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 shadow-md transition duration-500 hover:border-[var(--ucs-gold)] hover:shadow-xl"
-                >
-                  <div>
-                    <span className="inline-flex rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
-                      UCS Facility
-                    </span>
-
-                    <h3 className="mt-4 text-2xl font-semibold text-[var(--ucs-text-primary)]">
-                      {fac.title}
-                    </h3>
-                    <p className="text-xs uppercase tracking-wider text-[var(--ucs-gold-text)] mt-1">
-                      {fac.subtitle}
-                    </p>
-
-                    <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-[var(--ucs-text-secondary)]">
-                      {fac.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6">
-                    <PhotoPlaceholder
-                      title={`PHOTO NEEDED — ${fac.title}`}
-                      subtitle={`Facility photograph of ${fac.title.toLowerCase()} in operation`}
-                      specs={fac.specs}
-                      theme="auto"
-                      className="min-h-[190px] sm:min-h-[220px]"
+                <div className="lg:col-span-7">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-card-depth)]">
+                    <Image
+                      src="/images/ucs/facilities/school-library-students-reading.webp"
+                      alt="Universal Central School students reading books together around a library table"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover object-center transition duration-700 group-hover:scale-105"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/75 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-4 right-4 text-white">
+                      <p className="text-xs font-semibold">School Reading Room</p>
+                      <p className="text-[10px] text-white/75">Students engaged in quiet, collaborative reading</p>
+                    </div>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            </div>
+
+            {/* 2. Computer Laboratory */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 shadow-md transition duration-500 hover:border-[var(--ucs-gold)] hover:shadow-xl">
+              <div>
+                <span className="inline-flex rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                  UCS Facility · Digital Learning
+                </span>
+
+                <h3 className="mt-4 text-2xl font-semibold text-[var(--ucs-text-primary)]">
+                  Computer Laboratory
+                </h3>
+                <p className="mt-1 text-xs uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                  Practical Digital Foundations
+                </p>
+
+                <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-[var(--ucs-text-secondary)]">
+                  A dedicated, teacher-guided computer learning environment where students practice fundamental computing, keyboard skills, logic building, and software literacy.
+                </p>
+              </div>
+
+              <div className="mt-6 relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-card-depth)]">
+                <Image
+                  src="/images/ucs/computer-lab-students-using-computers.webp"
+                  alt="Universal Central School students actively using desktop computers in the computer laboratory"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-center transition duration-700 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/75 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 text-white">
+                  <p className="text-xs font-semibold">Supervised Computing Sessions</p>
+                  <p className="text-[10px] text-white/75">Hands-on digital skills at individual workstations</p>
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Playground & Assembly Courtyard */}
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 shadow-md transition duration-500 hover:border-[var(--ucs-gold)] hover:shadow-xl">
+              <div>
+                <span className="inline-flex rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                  UCS Facility · Assembly & Play
+                </span>
+
+                <h3 className="mt-4 text-2xl font-semibold text-[var(--ucs-text-primary)]">
+                  Playground & Assembly Courtyard
+                </h3>
+                <p className="mt-1 text-xs uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                  Morning Assembly & Outdoor Activity
+                </p>
+
+                <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-[var(--ucs-text-secondary)]">
+                  Spacious grounds for daily morning school assembly, physical education drills, sports matches, karate sessions, and active student participation.
+                </p>
+              </div>
+
+              <div className="mt-6 relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-card-depth)]">
+                <Image
+                  src="/images/ucs/school-assembly-students-saluting.webp"
+                  alt="Universal Central School students saluting during morning assembly in the school courtyard"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-center transition duration-700 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/75 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 text-white">
+                  <p className="text-xs font-semibold">Daily School Assembly</p>
+                  <p className="text-[10px] text-white/75">Discipline, unity, and shared morning routines</p>
+                </div>
+              </div>
+            </div>
+
+            {/* 4. Science Laboratory (4 distinct demonstrations) */}
+            <div className="sm:col-span-2 group relative overflow-hidden rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 md:p-10 shadow-md transition duration-500 hover:border-[var(--ucs-gold)] hover:shadow-xl">
+              <div className="max-w-3xl">
+                <span className="inline-flex rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                  UCS Facility · Practical Exploration
+                </span>
+
+                <h3 className="mt-4 text-2xl sm:text-3xl font-semibold text-[var(--ucs-text-primary)]">
+                  Science Laboratory
+                </h3>
+                <p className="mt-1 text-xs uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                  Observation & Hands-On Model Demonstrations
+                </p>
+
+                <p className="mt-3.5 text-xs sm:text-sm md:text-base leading-relaxed text-[var(--ucs-text-secondary)]">
+                  A practical learning space equipped with anatomical models, botanical specimens, charts, and classroom apparatus where students actively examine and explain scientific concepts.
+                </p>
+              </div>
+
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {SCIENCE_LAB_GALLERY.map((photo) => (
+                  <div
+                    key={photo.src}
+                    className="overflow-hidden rounded-2xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-card-depth)]"
+                  >
+                    <div className={`relative ${photo.aspect} w-full overflow-hidden`}>
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-center transition duration-700 hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060E20]/75 via-transparent to-transparent" />
+                      <p className="absolute bottom-3 left-4 right-4 text-xs sm:text-sm font-semibold text-white">
+                        {photo.title}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 5. Safe & Secure Campuses */}
+            <div className="sm:col-span-2 group relative overflow-hidden rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 shadow-md transition duration-500 hover:border-[var(--ucs-gold)]">
+              <div className="grid gap-6 lg:grid-cols-2 items-center">
+                <div>
+                  <span className="inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    Campus Locations
+                  </span>
+
+                  <h3 className="mt-4 text-2xl sm:text-3xl font-semibold text-[var(--ucs-text-primary)]">
+                    Safe &amp; Secure Campuses
+                  </h3>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-[var(--ucs-gold-text)]">
+                    Mettugadda &amp; Sri Ramakrishna Colony
+                  </p>
+
+                  <p className="mt-3.5 text-xs sm:text-sm md:text-base leading-relaxed text-[var(--ucs-text-secondary)]">
+                    Two welcoming locations in Mahabubnagar providing well-ventilated classrooms, round-the-clock CCTV surveillance, clean drinking water, and caring supervision.
+                  </p>
+                </div>
+
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--ucs-border)]">
+                  <Image
+                    src="/school.png"
+                    alt="Universal Central School campus grounds"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 text-white">
+                    <p className="text-xs font-semibold">Mahabubnagar, Telangana</p>
+                    <p className="text-[10px] text-white/70">Mettugadda &amp; Sri Ramakrishna Colony</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
