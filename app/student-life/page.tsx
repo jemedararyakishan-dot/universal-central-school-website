@@ -4,9 +4,12 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqSection from "@/components/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import {
+  STUDENT_LIFE_FAQS,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildImageObjectsJsonLd,
   buildPageMetadata,
   buildWebPageJsonLd,
@@ -122,6 +125,7 @@ export default function StudentLifePage() {
               caption: "Students demonstrating anatomical models in the science laboratory.",
             },
           ]),
+          buildFaqJsonLd(STUDENT_LIFE_FAQS),
         ]}
       />
       <Navbar />
@@ -551,8 +555,18 @@ export default function StudentLifePage() {
         </div>
       </section>
 
+      <FaqSection
+        id="campus-faq"
+        eyebrow="03 / Campus & Facilities FAQ"
+        title="Life at UCS"
+        titleAccent="Mahabubnagar."
+        intro="Common questions from parents regarding campus facilities, safety, and co-curricular activities at Universal Central School."
+        faqs={STUDENT_LIFE_FAQS}
+        sectionClassName="bg-[var(--ucs-bg-page)]"
+      />
+
       {/* =========================================================
-          SECTION 03: CTA
+          SECTION 04: CTA
       ========================================================= */}
       <section className="bg-[var(--ucs-admissions-outer-bg)] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 transition-colors duration-300">
         <div className="mx-auto max-w-7xl">

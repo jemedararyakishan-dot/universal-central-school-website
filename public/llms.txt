@@ -3,6 +3,7 @@
 > Universal Central School (UCS) is an English Medium school in Mahabubnagar, Telangana, India, established in 1994. Serving over 1,800 students from Nursery to Grade VII across two Mahabubnagar campuses, UCS pairs structured foundational academics with karate, classical dance, sports, and cultural programmes.
 
 - Official Website: https://universalcentralschool.in
+- Complete Plain-Text Reference: https://universalcentralschool.in/llms-full.txt
 - Location: Mahabubnagar, Telangana, India
 - Established: 1994 (30+ years of educational continuity)
 - Grades Offered: Nursery, LKG, UKG, and Classes 1 to 7 (Nursery to Grade VII)
@@ -23,14 +24,14 @@
 
 ## Public Website Pages
 
-- [Home](https://universalcentralschool.in/): School overview, established 1994 heritage, academic ethos, alumni spotlight, student life carousel, and admissions overview.
-- [About Us](https://universalcentralschool.in/about): Institutional history since 1994, timeline milestones, archival photographs (including 2006 School Day Celebrations), Office of the Principal note, and core educational beliefs.
+- [Home](https://universalcentralschool.in/): School overview, established 1994 heritage, academic ethos, alumni spotlight, student life carousel, parent FAQs, and admissions overview.
+- [About Us](https://universalcentralschool.in/about): Institutional history since 1994, timeline milestones, archival photographs (including 2006 School Day Celebrations), Office of the Principal note, institutional profile, and core educational beliefs.
 - [Academics](https://universalcentralschool.in/academics): Three structured learning wings — Pre-Primary (Nursery, LKG, UKG), Primary (Classes 1 to 5), and Upper Primary (Classes 6 and 7) — across Mathematics, Science, English, Hindi & Telugu, Social Studies, and Digital & Computer Literacy.
 - [Student Life & Campus](https://universalcentralschool.in/student-life): Co-curricular activities (Karate, Classical & Cultural Dance, Sports & Physical Play, Pillalamari Balotsavam) and campus facilities (Library, Computer Laboratory, Playground & Assembly Courtyard, Science Laboratory, CCTV-monitored campuses).
 - [Achievements](https://universalcentralschool.in/achievements): Official student achievement archive including State 1st Prize at SKK International Olympiad (2023), Abacus Championship top 3 podium finishes, District 3rd Prize in Srinivasa Ramanujan Maths Talent Test, 2nd Prize in Bharat Ko Jano Quiz, and Pillalamari Balotsavam showcases.
 - [Alumni & Legacy](https://universalcentralschool.in/alumni): Spotlight on UCS alumna Donuru Ananya Reddy, IAS visiting classrooms to interact with students and review notebooks.
 - [Gallery](https://universalcentralschool.in/gallery): Categorized photo archive of campus spaces, classrooms, science and computer labs, assemblies, and student achievements.
-- [Admissions](https://universalcentralschool.in/admissions): Four-step admissions process (Initial Enquiry, Campus Interaction, Document Verification, Admission Confirmation), grade offerings, and online enquiry form.
+- [Admissions](https://universalcentralschool.in/admissions): Four-step admissions process (Initial Enquiry, Campus Interaction, Document Verification, Admission Confirmation), grade offerings, admissions FAQs, and online enquiry form.
 - [Contact Us](https://universalcentralschool.in/contact): Campus branch details, direct telephone numbers, email address, Google Maps directions links, visiting guidelines, and general contact form.
 
 ## Verification Notes

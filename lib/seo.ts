@@ -57,22 +57,78 @@ export const HOME_FAQS: FAQItem[] = [
   {
     question: "When was Universal Central School established?",
     answer:
-      "Universal Central School was established in 1994 and has more than 30 years of educational continuity in Mahabubnagar.",
+      "Universal Central School was established in 1994 and has more than 30 years of educational continuity serving families across Mahabubnagar.",
   },
   {
     question: "Which classes and medium of instruction does UCS offer?",
     answer:
-      "UCS offers English Medium education from Pre-Primary (Nursery, LKG, UKG) through Primary (Classes 1 to 5) and Upper Primary (Classes 6 and 7).",
+      "UCS offers English Medium education from Pre-Primary (Nursery, LKG, UKG) through Primary (Classes 1 to 5) and Upper Primary (Classes 6 and 7), alongside Hindi and Telugu language foundations.",
   },
   {
-    question: "What facilities and co-curricular activities are available at UCS?",
+    question: "What facilities and safety measures does UCS provide on campus?",
     answer:
-      "Verified campus facilities include a school library, computer laboratory, science laboratory with practical model demonstrations, playground and morning assembly courtyard, well-ventilated classrooms, clean drinking water, and CCTV surveillance. Co-curricular programmes include karate, classical and cultural dance, sports, and regional showcases such as Pillalamari Balotsavam.",
+      "Verified campus facilities include a school library, computer laboratory, science laboratory with hands-on anatomical and botanical model demonstrations, playground and morning assembly courtyard, well-ventilated classrooms, clean drinking water, and round-the-clock CCTV surveillance.",
+  },
+  {
+    question: "What co-curricular and sports programmes are offered at UCS?",
+    answer:
+      "Beyond classroom academics, UCS integrates karate and martial discipline, classical and cultural dance, outdoor sports and cone-based coordination activities, and participation in cultural showcases such as Pillalamari Balotsavam.",
+  },
+  {
+    question: "What academic and cultural milestones have UCS students achieved?",
+    answer:
+      "UCS students have earned recognition including State 1st Prize at the SKK International Olympiad (2023), top 3 podium finishes at the Mahabubnagar Abacus Championship, District 3rd Prize in the Srinivasa Ramanujan Maths Talent Test, 2nd Prize in the Bharat Ko Jano Quiz, and Pillalamari Balotsavam showcases. UCS alumna Donuru Ananya Reddy, IAS has also visited UCS classrooms to inspire students.",
   },
   {
     question: "How can parents enquire about school admissions in Mahabubnagar?",
     answer:
-      "Parents can submit an online enquiry on the Admissions page, use the website enquiry assistant, call the school office at +91 9848228013 or +91 7842383082, email info@universalcentralschool.in, or visit either the Mettugadda or Sri Ramakrishna Colony campus during regular school hours.",
+      "Parents can submit an online enquiry on the Admissions page, use the website enquiry assistant, call the school office at +91 9848228013 or +91 7842383082, email info@universalcentralschool.in, or visit either the Mettugadda or Sri Ramakrishna Colony campus during regular operational hours.",
+  },
+];
+
+export const ACADEMICS_FAQS: FAQItem[] = [
+  {
+    question: "What is the medium of instruction at Universal Central School?",
+    answer:
+      "Universal Central School follows an English Medium curriculum from Nursery to Grade VII, focusing on reading fluency, phonetics, grammar, conceptual numeracy, and articulate communication.",
+  },
+  {
+    question: "How are the academic wings structured from Nursery to Grade VII?",
+    answer:
+      "Learning is organized into three progressive stages: the Pre-Primary Wing (Nursery, LKG, UKG), the Primary Wing (Classes 1 to 5), and the Upper Primary Wing (Classes 6 and 7).",
+  },
+  {
+    question: "Which languages and core subjects are taught at UCS?",
+    answer:
+      "Core learning areas include English and Communication, Mathematics and Reasoning, Science and Exploration, Language and Literature (Hindi and Telugu), Social Studies and Civics, and Digital & Computer Literacy.",
+  },
+  {
+    question: "How does UCS encourage practical learning and Olympiad readiness?",
+    answer:
+      "Students participate in science laboratory model demonstrations, abacus mental arithmetic, morning assembly talks, project exhibitions, and competitive events such as the SKK International Olympiad and Srinivasa Ramanujan Maths Talent Test.",
+  },
+];
+
+export const STUDENT_LIFE_FAQS: FAQItem[] = [
+  {
+    question: "Does Universal Central School have a library, science lab, and computer lab?",
+    answer:
+      "Yes. UCS features a dedicated school library reading room, a teacher-guided computer laboratory with individual workstations, and a science laboratory equipped with anatomical models, botanical specimens, and charts.",
+  },
+  {
+    question: "Are karate, dance, and sports part of student life at UCS?",
+    answer:
+      "Yes. Students participate in karate training for discipline and fitness, classical and cultural dance, daily morning assembly drills, and outdoor physical coordination and sports activities.",
+  },
+  {
+    question: "How does Universal Central School support campus safety?",
+    answer:
+      "Both the Mettugadda and Sri Ramakrishna Colony campuses provide well-ventilated classrooms, round-the-clock CCTV surveillance, clean drinking water, and caring faculty supervision.",
+  },
+  {
+    question: "Do students participate in local cultural festivals in Mahabubnagar?",
+    answer:
+      "Yes. UCS students participate in regional cultural events such as Pillalamari Balotsavam in Mahabubnagar, presenting Telugu Katha Rachana, Padyam Bhavam, and group song and dance ensembles.",
   },
 ];
 
@@ -101,6 +157,29 @@ export const ADMISSIONS_FAQS: FAQItem[] = [
     question: "How can parents check fee details or seat availability?",
     answer:
       "Exact fee structures, term calendars, and seat availability depend on class capacity and are shared directly by the school administrative office upon consultation. Call +91 9848228013 or +91 7842383082, or email info@universalcentralschool.in.",
+  },
+];
+
+export const CONTACT_FAQS: FAQItem[] = [
+  {
+    question: "Where are Universal Central School's two branches in Mahabubnagar?",
+    answer:
+      "Branch 1 is located at Mettugadda, Mahabubnagar, Telangana, and Branch 2 is located at Sri Ramakrishna Colony, Yenugonda, Mahabubnagar, Telangana.",
+  },
+  {
+    question: "What are the official phone numbers and email for UCS?",
+    answer:
+      "Parents can call +91 9848228013 or +91 7842383082, or write to info@universalcentralschool.in for admissions and general school enquiries.",
+  },
+  {
+    question: "Can parents visit the Mettugadda or Sri Ramakrishna Colony campus in person?",
+    answer:
+      "Yes. Parents and guardians wishing to tour the campus during regular operational hours can check in at the main gate reception of either branch or schedule a visit using the Contact page form.",
+  },
+  {
+    question: "How can enrolled families get help with the Parent Portal or ERP?",
+    answer:
+      "Enrolled families needing assistance or credential resets for the school ERP or communication app can contact the school front office directly by phone or in person.",
   },
 ];
 
@@ -139,9 +218,15 @@ export function buildPageMetadata({
       "Universal Central School Mahabubnagar",
       "UCS Mahabubnagar",
       "Schools in Mahabubnagar",
+      "Top schools in Mahabubnagar",
       "English medium school in Mahabubnagar",
-      "Primary education in Mahabubnagar",
+      "Primary school in Mahabubnagar",
+      "Pre primary school in Mahabubnagar",
+      "Upper primary school Mahabubnagar",
       "School admissions in Mahabubnagar",
+      "Mettugadda school Mahabubnagar",
+      "Yenugonda school Mahabubnagar",
+      "Sri Ramakrishna Colony Mahabubnagar school",
       "Mahabubnagar Telangana school",
       ...keywords,
     ],
@@ -168,7 +253,12 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image.url],
+      images: [
+        {
+          url: image.url,
+          alt: image.alt,
+        },
+      ],
     },
   };
 }
@@ -181,7 +271,11 @@ export function buildOrganizationJsonLd() {
         "@type": ["School", "EducationalOrganization"],
         "@id": `${SITE_URL}/#school`,
         name: SCHOOL_NAME,
-        alternateName: [SCHOOL_SHORT_NAME, "Universal Central School Mahabubnagar"],
+        alternateName: [
+          SCHOOL_SHORT_NAME,
+          "Universal Central School Mahabubnagar",
+          "UCS Mahabubnagar",
+        ],
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
@@ -189,10 +283,14 @@ export function buildOrganizationJsonLd() {
           width: 160,
           height: 160,
         },
-        image: `${SITE_URL}/school.png`,
+        image: [
+          `${SITE_URL}/school.png`,
+          `${SITE_URL}/classroom.jpeg`,
+          `${SITE_URL}/activity.jpeg`,
+        ],
         foundingDate: "1994",
         description:
-          "Universal Central School (UCS) is an English Medium school in Mahabubnagar, Telangana, established in 1994, guiding over 1,800 learners from Nursery to Grade VII across its Mettugadda and Sri Ramakrishna Colony campuses.",
+          "Universal Central School (UCS) is an established English Medium school in Mahabubnagar, Telangana, founded in 1994, guiding over 1,800 learners from Nursery to Grade VII across its Mettugadda and Sri Ramakrishna Colony campuses.",
         email: SCHOOL_EMAIL,
         telephone: [...SCHOOL_TELEPHONES_E164],
         sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
@@ -202,14 +300,20 @@ export function buildOrganizationJsonLd() {
           addressRegion: "Telangana",
           addressCountry: "IN",
         },
-        areaServed: {
-          "@type": "City",
-          name: "Mahabubnagar",
-          containedInPlace: {
-            "@type": "State",
-            name: "Telangana",
+        areaServed: [
+          {
+            "@type": "City",
+            name: "Mahabubnagar",
+            containedInPlace: {
+              "@type": "State",
+              name: "Telangana",
+            },
           },
-        },
+          { "@type": "Place", name: "Mettugadda, Mahabubnagar" },
+          { "@type": "Place", name: "Yenugonda, Mahabubnagar" },
+          { "@type": "Place", name: "Sri Ramakrishna Colony, Mahabubnagar" },
+          { "@type": "State", name: "Telangana" },
+        ],
         location: [
           {
             "@type": "Place",
@@ -238,6 +342,81 @@ export function buildOrganizationJsonLd() {
             hasMap: BRANCHES[1].mapsUrl,
           },
         ],
+        subOrganization: [
+          {
+            "@type": "School",
+            "@id": `${SITE_URL}/#branch-mettugadda`,
+            name: "Universal Central School — Mettugadda Branch",
+            url: `${SITE_URL}/contact`,
+            telephone: "+91-9848228013",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Mettugadda",
+              addressLocality: "Mahabubnagar",
+              addressRegion: "Telangana",
+              addressCountry: "IN",
+            },
+            hasMap: BRANCHES[0].mapsUrl,
+            parentOrganization: { "@id": `${SITE_URL}/#school` },
+          },
+          {
+            "@type": "School",
+            "@id": `${SITE_URL}/#branch-srk-colony`,
+            name: "Universal Central School — Sri Ramakrishna Colony Branch",
+            url: `${SITE_URL}/contact`,
+            telephone: "+91-7842383082",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Sri Ramakrishna Colony, Yenugonda",
+              addressLocality: "Mahabubnagar",
+              addressRegion: "Telangana",
+              addressCountry: "IN",
+            },
+            hasMap: BRANCHES[1].mapsUrl,
+            parentOrganization: { "@id": `${SITE_URL}/#school` },
+          },
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Academic Programmes (Nursery to Grade VII)",
+          itemListElement: [
+            {
+              "@type": "EducationalOccupationalProgram",
+              name: "Pre-Primary Wing (Nursery, LKG, UKG)",
+              description:
+                "Phonics, early vocabulary, sensory development, number rhymes, and social confidence.",
+            },
+            {
+              "@type": "EducationalOccupationalProgram",
+              name: "Primary Wing (Classes 1 to 5)",
+              description:
+                "English Medium foundational literacy, mathematics, environmental studies, Hindi, and Telugu.",
+            },
+            {
+              "@type": "EducationalOccupationalProgram",
+              name: "Upper Primary Wing (Classes 6 and 7)",
+              description:
+                "Experimental science demonstrations, algebraic reasoning, presentations, and Olympiad preparation.",
+            },
+          ],
+        },
+        amenityFeature: [
+          { "@type": "LocationFeatureSpecification", name: "School Library", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Computer Laboratory", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Science Laboratory", value: true },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Playground & Assembly Courtyard",
+            value: true,
+          },
+          { "@type": "LocationFeatureSpecification", name: "CCTV Surveillance", value: true },
+          { "@type": "LocationFeatureSpecification", name: "Clean Drinking Water", value: true },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Well-Ventilated Classrooms",
+            value: true,
+          },
+        ],
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -260,7 +439,7 @@ export function buildOrganizationJsonLd() {
           "Pre-Primary Education (Nursery, LKG, UKG)",
           "Primary Education (Classes 1 to 5)",
           "Upper Primary Education (Classes 6 and 7)",
-          "English Medium Schooling",
+          "English Medium Schooling in Mahabubnagar",
           "Science Laboratory Learning",
           "Computer Literacy",
           "Karate and Physical Education",
@@ -272,6 +451,7 @@ export function buildOrganizationJsonLd() {
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: SCHOOL_NAME,
+        alternateName: "UCS Mahabubnagar",
         description:
           "Official website of Universal Central School (UCS), Mahabubnagar, Telangana — Nursery to Grade VII English Medium education since 1994.",
         inLanguage: "en-IN",
@@ -323,6 +503,10 @@ export function buildWebPageJsonLd({
     },
     about: {
       "@id": `${SITE_URL}/#school`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "main p", "#faq"],
     },
     ...(image
       ? {
@@ -400,7 +584,7 @@ export function buildAchievementsJsonLd() {
       item: {
         "@type": "CreativeWork",
         name: item.title,
-        description: item.context,
+        description: `${item.achievement} — ${item.context}`,
         image: item.images[0] ? `${SITE_URL}${item.images[0]}` : undefined,
         about: {
           "@type": "Event",

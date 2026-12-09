@@ -55,18 +55,18 @@ All 9 public indexable routes have been updated and verified:
 
 ---
 
-## 3. Schema Types Implemented (JSON-LD)
+### Schema Types Implemented (JSON-LD)
 
 Rendered via `components/JsonLd.tsx` using safe `<` Unicode escaping (`\u003c`):
-- **Site-wide (`app/layout.tsx`)**: `["School", "EducationalOrganization"]` (official name, alternate names, established `1994`, logo, campus image, Mahabubnagar address, both branch `Place` records, `ContactPoint` admissions/support channels, Instagram/YouTube `sameAs`, verified offerings) + `WebSite`.
-- **`/`**: `WebPage` + `FAQPage` (matching the visible 6-question parent guide section).
+- **Site-wide (`app/layout.tsx`)**: `["School", "EducationalOrganization"]` (official name, alternate names, established `1994`, logo, campus images, Mahabubnagar/Mettugadda/Yenugonda/Telangana `areaServed`, `subOrganization` records for both Mahabubnagar branches, `hasOfferCatalog` across Pre-Primary/Primary/Upper Primary, `amenityFeature` for Library/Labs/Courtyard/CCTV/Drinking Water, verified phones `+91-9848228013` / `+91-7842383082`, email, Instagram/YouTube `sameAs`) + `WebSite`.
+- **`/`**: `WebPage` (with `SpeakableSpecification`) + `FAQPage` (matching the visible 8-question parent guide section).
 - **`/about`**: `AboutPage` + `BreadcrumbList`.
-- **`/academics`**: `WebPage` + `BreadcrumbList` + `ItemList` of `EducationalOccupationalProgram` wings (Pre-Primary, Primary, Upper Primary).
-- **`/student-life`**: `WebPage` + `BreadcrumbList` + `ItemList` of `ImageObject` facility photos.
+- **`/academics`**: `WebPage` + `BreadcrumbList` + `ItemList` of `EducationalOccupationalProgram` wings + `FAQPage` (4 curriculum Q&As).
+- **`/student-life`**: `WebPage` + `BreadcrumbList` + `ItemList` of `ImageObject` facility photos + `FAQPage` (4 campus & activities Q&As).
 - **`/achievements`**: `CollectionPage` + `BreadcrumbList` + `ItemList` of `CreativeWork` / `Event` student milestone records.
 - **`/gallery`**: `ImageGallery` + `BreadcrumbList`.
 - **`/admissions`**: `WebPage` + `BreadcrumbList` + `FAQPage` (matching the visible 5-question Admissions FAQ).
-- **`/contact`**: `ContactPage` + `BreadcrumbList`.
+- **`/contact`**: `ContactPage` + `BreadcrumbList` + `FAQPage` (4 campus & directions Q&As).
 - **`/alumni`**: `WebPage` + `BreadcrumbList` + `Person` (Donuru Ananya Reddy, IAS, `alumniOf` UCS) + `VideoObject` (classroom interaction video).
 
 ---
@@ -74,27 +74,26 @@ Rendered via `components/JsonLd.tsx` using safe `<` Unicode escaping (`\u003c`):
 ## 4. Sitemap and Robots Configuration
 
 - **`app/robots.ts`** (`/robots.txt`):
-  - `User-Agent: *`
-  - `Allow: /` and `Allow: /llms.txt` (does not block CSS, JS, images, or public pages)
-  - `Disallow: /api/`, `/admin/`, `/private/`
+  - Explicitly allows `*`, `Googlebot`, `Googlebot-Image`, `Googlebot-Video`, `Google-Extended`, `Bingbot`, `Applebot`, `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, and `anthropic-ai` to crawl `/`, `/llms.txt`, and `/llms-full.txt` (does not block CSS, JS, images, or public pages).
+  - Disallows `/api/`, `/admin/`, `/private/`.
   - `Host: https://universalcentralschool.in`
   - `Sitemap: https://universalcentralschool.in/sitemap.xml`
 - **`app/sitemap.ts`** (`/sitemap.xml`):
   - Lists all 9 canonical public routes under `https://universalcentralschool.in`.
   - Computes `lastModified` dynamically from actual source file modification times (`fs.statSync`).
-  - Includes verified image URLs (`<image:image>`) on key routes for image indexing.
+  - Includes verified image URLs (`<image:image>`) across all visual routes and `<video:video>` for the alumni classroom interaction video on `/alumni`.
   - Excludes `/api/enquiry`, private paths, and temporary deployment URLs.
 
 ---
 
 ## 5. Local SEO, GEO & AEO Improvements
 
-- **Local SEO (Mahabubnagar, Telangana):** Naturally aligned page titles, meta descriptions, copy, image `alt` attributes, and structured data with verified parent search intent (*Universal Central School Mahabubnagar*, *English medium school in Mahabubnagar*, *Primary education in Mahabubnagar*, *School admissions in Mahabubnagar*, *Mettugadda* and *Sri Ramakrishna Colony, Yenugonda*) without keyword stuffing or unverified claims.
+- **Local SEO (Mahabubnagar, Telangana):** Naturally aligned page titles, meta descriptions, copy, image `alt` attributes, and structured data with verified parent search intent (*Universal Central School Mahabubnagar*, *English medium school in Mahabubnagar*, *Primary school in Mahabubnagar*, *School admissions in Mahabubnagar*, *Mettugadda* and *Sri Ramakrishna Colony, Yenugonda*) without keyword stuffing or unverified claims.
 - **GEO (Generative Engine Optimisation):**
-  - Created `public/llms.txt` summarizing UCS's verified identity, establishment year (1994), grade spectrum (Nursery–Grade VII), English Medium instruction, 1,800+ student community, both Mahabubnagar branches, contact channels, public page links, and verification notes.
-  - Standardized entity naming (`Universal Central School (UCS)`) and structured factual Q&A blocks.
+  - Created `public/llms.txt` (summary index) and `public/llms-full.txt` (complete plain-text verified institutional knowledge base), both linked in `<head>` via `alternates.types`.
+  - Added a structured `<dl>` "Universal Central School (UCS) — At a Glance" institutional profile on `/about` and standardized entity naming (`Universal Central School (UCS)`).
 - **AEO (Answer Engine Optimisation):**
-  - Added reusable `components/FaqSection.tsx` with clear conversational answers on `/` (`HOME_FAQS`) and `/admissions` (`ADMISSIONS_FAQS`), backed by matching `FAQPage` JSON-LD.
+  - Added reusable `components/FaqSection.tsx` with clear conversational answers on `/` (`HOME_FAQS`), `/academics` (`ACADEMICS_FAQS`), `/student-life` (`STUDENT_LIFE_FAQS`), `/admissions` (`ADMISSIONS_FAQS`), and `/contact` (`CONTACT_FAQS`), each backed by matching `FAQPage` JSON-LD and `SpeakableSpecification`.
 
 ---
 

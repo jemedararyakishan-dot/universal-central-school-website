@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqSection from "@/components/FaqSection";
+import { CONTACT_FAQS } from "@/lib/seo";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -452,6 +454,16 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection
+        id="contact-faq"
+        eyebrow="04 / Visiting & Contact FAQ"
+        title="Reaching UCS"
+        titleAccent="Campuses."
+        intro="Quick answers about contacting or visiting Universal Central School's Mettugadda and Sri Ramakrishna Colony campuses in Mahabubnagar."
+        faqs={CONTACT_FAQS}
+        sectionClassName="bg-[var(--ucs-bg-page)]"
+      />
 
       </main>
 

@@ -44,6 +44,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  creator: SCHOOL_NAME,
+  publisher: SCHOOL_NAME,
   robots: {
     index: true,
     follow: true,
@@ -107,6 +109,18 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href={`${SITE_URL}/llms.txt`}
+          title="Universal Central School LLMs.txt"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href={`${SITE_URL}/llms-full.txt`}
+          title="Universal Central School Complete GEO Reference"
+        />
         <JsonLd data={buildOrganizationJsonLd()} />
         <script
           dangerouslySetInnerHTML={{

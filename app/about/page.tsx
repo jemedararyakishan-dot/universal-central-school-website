@@ -669,6 +669,45 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+
+          {/* Institutional Facts at a Glance (GEO / Parent Summary) */}
+          <div className="mt-10 sm:mt-14 rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-[var(--ucs-border-subtle)]">
+              <h3 className="text-lg sm:text-xl font-semibold text-[var(--ucs-text-primary)]">
+                Universal Central School (UCS) — At a Glance
+              </h3>
+              <span className="text-xs font-medium text-[var(--ucs-gold-text)]">
+                Verified Institutional Profile
+              </span>
+            </div>
+
+            <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm">
+              <div>
+                <dt className="font-semibold text-[var(--ucs-text-primary)]">Established</dt>
+                <dd className="mt-1 text-[var(--ucs-text-secondary)]">1994 (30+ years in Mahabubnagar)</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-[var(--ucs-text-primary)]">Grades &amp; Medium</dt>
+                <dd className="mt-1 text-[var(--ucs-text-secondary)]">Nursery to Grade VII · English Medium</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-[var(--ucs-text-primary)]">Campuses</dt>
+                <dd className="mt-1 text-[var(--ucs-text-secondary)]">
+                  <Link href="/contact" className="underline decoration-[var(--ucs-gold)]/50 hover:text-[var(--ucs-gold-text)]">
+                    Mettugadda &amp; Sri Ramakrishna Colony (Yenugonda), Mahabubnagar
+                  </Link>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-[var(--ucs-text-primary)]">Facilities &amp; Activities</dt>
+                <dd className="mt-1 text-[var(--ucs-text-secondary)]">
+                  <Link href="/student-life#facilities" className="underline decoration-[var(--ucs-gold)]/50 hover:text-[var(--ucs-gold-text)]">
+                    Library, Science &amp; Computer Labs, Courtyard, Karate, Dance &amp; Sports
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 

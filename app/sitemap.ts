@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "app/page.tsx",
         "components/AlumniSpotlight.tsx",
         "components/LifeShowcaseCarousel.tsx",
+        "lib/seo.ts",
       ]),
       changeFrequency: "weekly",
       priority: 1.0,
@@ -39,6 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${SITE_URL}/classroom.jpeg`,
         `${SITE_URL}/activity.jpeg`,
         `${SITE_URL}/ucs-logo.png`,
+        `${SITE_URL}/images/ucs/alumni/alumna-classroom-interaction.webp`,
+        `${SITE_URL}/images/ucs/alumni/alumna-student-guidance.webp`,
       ],
     },
     {
@@ -62,9 +65,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: [
         `${SITE_URL}/school.png`,
+        `${SITE_URL}/ucs-logo.png`,
         `${SITE_URL}/images/ucs/historical-flag-hoisting-early-years.webp`,
         `${SITE_URL}/images/ucs/historical-school-day-celebrations-2006.webp`,
         `${SITE_URL}/images/ucs/historical-student-gathering-early-years.webp`,
+        `${SITE_URL}/images/ucs/school-assembly-students-saluting.webp`,
       ],
     },
     {
@@ -74,12 +79,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: [
         `${SITE_URL}/activity.jpeg`,
+        `${SITE_URL}/school.png`,
         `${SITE_URL}/images/ucs/facilities/school-library-students-reading.webp`,
         `${SITE_URL}/images/ucs/computer-lab-students-using-computers.webp`,
         `${SITE_URL}/images/ucs/school-assembly-students-saluting.webp`,
         `${SITE_URL}/images/ucs/facilities/sports-ground-cone-coordination-activity.webp`,
         `${SITE_URL}/images/ucs/science-lab-anatomical-model-demonstration.webp`,
         `${SITE_URL}/images/ucs/science-lab-flower-model-demonstration.webp`,
+        `${SITE_URL}/images/ucs/science-lab-respiratory-system-demonstration-portrait-alternative.webp`,
+        `${SITE_URL}/images/ucs/science-lab-skeleton-demonstration.webp`,
       ],
     },
     {
@@ -111,6 +119,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${SITE_URL}/activity.jpeg`,
         `${SITE_URL}/images/ucs/computer-lab-students-using-computers.webp`,
         `${SITE_URL}/images/ucs/school-assembly-students-saluting.webp`,
+        `${SITE_URL}/images/ucs/science-lab-anatomical-model-demonstration.webp`,
+        `${SITE_URL}/images/ucs/science-lab-flower-model-demonstration.webp`,
+        `${SITE_URL}/images/ucs/science-lab-respiratory-system-demonstration-portrait-alternative.webp`,
+        `${SITE_URL}/images/ucs/science-lab-skeleton-demonstration.webp`,
+        `${SITE_URL}/achievements/skk-olympiad.jpg`,
+        `${SITE_URL}/achievements/abacus-championship.jpg`,
+        `${SITE_URL}/achievements/bharat-ko-jano-quiz.jpg`,
+        `${SITE_URL}/achievements/ramanujan-math-test.jpg`,
+        `${SITE_URL}/achievements/pillalamari-balotsavam-1.jpg`,
+        `${SITE_URL}/achievements/pillalamari-balotsavam-2.jpg`,
       ],
     },
     {
@@ -122,12 +140,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${SITE_URL}/images/ucs/alumni/alumna-classroom-interaction.webp`,
         `${SITE_URL}/images/ucs/alumni/alumna-student-guidance.webp`,
       ],
+      videos: [
+        {
+          title: "Donuru Ananya Reddy, IAS Classroom Interaction at Universal Central School",
+          thumbnail_loc: `${SITE_URL}/images/ucs/alumni/alumna-student-guidance.webp`,
+          description:
+            "Universal Central School alumna Donuru Ananya Reddy, IAS conversing with young learners and reviewing notebooks in the classroom in Mahabubnagar.",
+          content_loc: `${SITE_URL}/videos/ucs/alumni/alumna-student-interaction.mp4`,
+          family_friendly: "yes",
+        },
+      ],
     },
     {
       url: `${SITE_URL}/contact`,
       lastModified: getLastModified(["app/contact/page.tsx", "app/contact/ContactClient.tsx"]),
       changeFrequency: "monthly",
       priority: 0.8,
+      images: [`${SITE_URL}/school.png`],
     },
   ];
 }

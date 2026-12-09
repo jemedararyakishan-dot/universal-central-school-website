@@ -4,10 +4,13 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqSection from "@/components/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import {
+  ACADEMICS_FAQS,
   buildAcademicsProgramsJsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildPageMetadata,
   buildWebPageJsonLd,
 } from "@/lib/seo";
@@ -150,6 +153,7 @@ export default function AcademicsPage() {
             { name: "Academics", path: "/academics" },
           ]),
           buildAcademicsProgramsJsonLd(),
+          buildFaqJsonLd(ACADEMICS_FAQS),
         ]}
       />
       <Navbar />
@@ -430,8 +434,18 @@ export default function AcademicsPage() {
         </div>
       </section>
 
+      <FaqSection
+        id="academics-faq"
+        eyebrow="04 / Curriculum Questions"
+        title="Academics"
+        titleAccent="FAQ."
+        intro="Verified answers about Universal Central School's English Medium curriculum from Nursery to Grade VII in Mahabubnagar."
+        faqs={ACADEMICS_FAQS}
+        sectionClassName="bg-[var(--ucs-bg-page)]"
+      />
+
       {/* =========================================================
-          SECTION 04: CALL TO ACTION
+          SECTION 05: CALL TO ACTION
       ========================================================= */}
       <section className="bg-[var(--ucs-admissions-outer-bg)] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 transition-colors duration-300">
         <div className="mx-auto max-w-7xl">

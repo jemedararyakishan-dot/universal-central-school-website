@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 import JsonLd from "@/components/JsonLd";
 import {
+  CONTACT_FAQS,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildPageMetadata,
   buildWebPageJsonLd,
 } from "@/lib/seo";
@@ -36,6 +38,7 @@ export default function ContactPage() {
             { name: "Home", path: "/" },
             { name: "Contact Us", path: "/contact" },
           ]),
+          buildFaqJsonLd(CONTACT_FAQS),
         ]}
       />
       <ContactClient />
