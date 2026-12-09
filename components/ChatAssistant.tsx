@@ -388,9 +388,9 @@ export default function ChatAssistant() {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[var(--ucs-text-primary)] leading-tight">
+                  <p className="text-sm font-bold text-[var(--ucs-text-primary)] leading-tight">
                     Universal Central School
-                  </h3>
+                  </p>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-[10px] font-medium text-[var(--ucs-gold-text)]">
@@ -526,6 +526,17 @@ export default function ChatAssistant() {
                   <input
                     type={step === "phone" ? "tel" : step === "email" ? "email" : "text"}
                     autoFocus
+                    aria-label={
+                      step === "parent_name"
+                        ? "Parent or guardian full name"
+                        : step === "student_name"
+                        ? "Student full name"
+                        : step === "phone"
+                        ? "Mobile phone number"
+                        : step === "email"
+                        ? "Email address"
+                        : "Message or query"
+                    }
                     placeholder={
                       step === "parent_name"
                         ? "Enter parent full name..."

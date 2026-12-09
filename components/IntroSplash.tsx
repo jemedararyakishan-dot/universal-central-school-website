@@ -70,7 +70,7 @@ export default function IntroSplash() {
             src="/ucs-logo.png"
             alt="Universal Central School official logo"
             fill
-            priority
+            loading="eager"
             sizes="128px"
             className="object-contain p-2.5"
           />
@@ -85,9 +85,9 @@ export default function IntroSplash() {
           <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.35em] text-[#DFB76C]">
             Since 1994 · Mahabubnagar
           </p>
-          <h2 className="mt-2.5 text-2xl sm:text-4xl font-semibold tracking-tight text-white">
+          <p className="mt-2.5 text-2xl sm:text-4xl font-semibold tracking-tight text-white">
             Universal Central School
-          </h2>
+          </p>
           <div className="mx-auto mt-4 h-px w-24 bg-gradient-to-r from-transparent via-[#D4A853]/70 to-transparent" />
         </div>
       </div>

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -51,8 +52,10 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — CONTACT
@@ -72,6 +75,12 @@ export default function ContactPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:px-8">
           <div className="max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Contact Us" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -241,7 +250,7 @@ export default function ContactPage() {
 
               <div className="mt-8 rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 shadow-xl">
                 {submitted ? (
-                  <div className="py-10 text-center">
+                  <div role="status" aria-live="polite" className="py-10 text-center">
                     <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
                       <span className="text-2xl">✓</span>
                     </div>
@@ -262,10 +271,14 @@ export default function ContactPage() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                      >
                         Your Full Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
                         placeholder="Enter your name"
@@ -277,10 +290,14 @@ export default function ContactPage() {
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                        <label
+                          htmlFor="contact-phone"
+                          className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                        >
                           Phone Number *
                         </label>
                         <input
+                          id="contact-phone"
                           type="tel"
                           required
                           placeholder="+91 Mobile number"
@@ -291,10 +308,14 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                        <label
+                          htmlFor="contact-email"
+                          className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                        >
                           Email Address
                         </label>
                         <input
+                          id="contact-email"
                           type="email"
                           placeholder="your.email@example.com"
                           value={formData.email}
@@ -306,10 +327,14 @@ export default function ContactPage() {
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                        <label
+                          htmlFor="contact-subject"
+                          className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                        >
                           Inquiry Topic
                         </label>
                         <select
+                          id="contact-subject"
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                           className="w-full rounded-xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-page)] px-4 py-3 text-sm text-[var(--ucs-text-primary)] focus:border-[var(--ucs-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--ucs-gold)]"
@@ -322,10 +347,14 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                        <label
+                          htmlFor="contact-branch"
+                          className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                        >
                           Branch of Interest
                         </label>
                         <select
+                          id="contact-branch"
                           value={formData.branch}
                           onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
                           className="w-full rounded-xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-page)] px-4 py-3 text-sm text-[var(--ucs-text-primary)] focus:border-[var(--ucs-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--ucs-gold)]"
@@ -338,10 +367,14 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                      <label
+                        htmlFor="contact-message"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                      >
                         Message / Query *
                       </label>
                       <textarea
+                        id="contact-message"
                         rows={4}
                         required
                         placeholder="Please write your inquiry here..."
@@ -352,7 +385,11 @@ export default function ContactPage() {
                     </div>
 
                     {errorMsg && (
-                      <div className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-400">
+                      <div
+                        role="alert"
+                        aria-live="polite"
+                        className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-300"
+                      >
                         {errorMsg}
                       </div>
                     )}
@@ -380,14 +417,14 @@ export default function ContactPage() {
 
               <div className="rounded-[2rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-8 space-y-5">
                 <div>
-                  <h4 className="text-sm font-bold text-[var(--ucs-text-primary)]">Campus Walk-ins</h4>
+                  <h3 className="text-sm font-bold text-[var(--ucs-text-primary)]">Campus Walk-ins</h3>
                   <p className="mt-1 text-xs text-[var(--ucs-text-muted)] leading-relaxed">
                     Parents and guardians wishing to visit during regular operational hours are invited to check in at the main gate reception of either the Mettugadda or Sri Ramakrishna Colony campus.
                   </p>
                 </div>
 
                 <div className="border-t border-[var(--ucs-border-subtle)] pt-4">
-                  <h4 className="text-sm font-bold text-[var(--ucs-text-primary)]">Directions & Navigation</h4>
+                  <h3 className="text-sm font-bold text-[var(--ucs-text-primary)]">Directions & Navigation</h3>
                   <p className="mt-1 text-xs text-[var(--ucs-text-muted)] leading-relaxed">
                     Universal Central School is centrally located in Mahabubnagar with convenient access from main town thoroughfares.
                   </p>
@@ -405,7 +442,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="border-t border-[var(--ucs-border-subtle)] pt-4">
-                  <h4 className="text-sm font-bold text-[var(--ucs-text-primary)]">Parent Portal Access</h4>
+                  <h3 className="text-sm font-bold text-[var(--ucs-text-primary)]">Parent Portal Access</h3>
                   <p className="mt-1 text-xs text-[var(--ucs-text-muted)] leading-relaxed">
                     Enrolled families requiring help with the school ERP or communication app can contact the school front office for credential resets.
                   </p>
@@ -416,7 +453,9 @@ export default function ContactPage() {
         </div>
       </section>
 
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }

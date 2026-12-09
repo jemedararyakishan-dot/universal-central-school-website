@@ -3,17 +3,53 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AlumniSpotlight from "@/components/AlumniSpotlight";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildAlumniJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Alumni & Legacy | Donuru Ananya Reddy, IAS | Universal Central School",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Alumni & Legacy | Donuru Ananya Reddy, IAS",
   description:
-    "Alumni spotlight featuring Universal Central School alumna Donuru Ananya Reddy, IAS interacting with young learners in the classroom in Mahabubnagar.",
-};
+    "Alumni spotlight featuring Universal Central School alumna Donuru Ananya Reddy, IAS interacting with young learners inside the classroom in Mahabubnagar, Telangana.",
+  path: "/alumni",
+  keywords: [
+    "Donuru Ananya Reddy IAS Universal Central School",
+    "Universal Central School alumni Mahabubnagar",
+  ],
+  image: {
+    url: "/images/ucs/alumni/alumna-classroom-interaction.webp",
+    alt: "Donuru Ananya Reddy, IAS interacting with students at Universal Central School, Mahabubnagar",
+  },
+});
 
 export default function AlumniPage() {
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            type: "WebPage",
+            name: "Alumni & Legacy — Donuru Ananya Reddy, IAS | Universal Central School",
+            description:
+              "Alumni story of Donuru Ananya Reddy, IAS visiting classrooms at Universal Central School in Mahabubnagar.",
+            path: "/alumni",
+            image: "/images/ucs/alumni/alumna-classroom-interaction.webp",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Alumni & Legacy", path: "/alumni" },
+          ]),
+          buildAlumniJsonLd(),
+        ]}
+      />
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — ALUMNI & LEGACY
@@ -33,6 +69,12 @@ export default function AlumniPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Alumni & Legacy" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -119,7 +161,9 @@ export default function AlumniPage() {
         </div>
       </section>
 
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }

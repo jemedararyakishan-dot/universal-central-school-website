@@ -3,12 +3,32 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildImageObjectsJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Student Life & Campus | Universal Central School",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Student Life, Facilities & Activities in Mahabubnagar",
   description:
-    "Discover student life, co-curricular activities, karate, dance, sports, and campus facilities at Universal Central School, Mahabubnagar.",
-};
+    "Explore student life, library, computer lab, science lab, karate, classical dance, sports, and safe CCTV-monitored campuses at Universal Central School, Mahabubnagar.",
+  path: "/student-life",
+  keywords: [
+    "Universal Central School facilities Mahabubnagar",
+    "School science lab and computer lab Mahabubnagar",
+    "Karate and classical dance school Mahabubnagar",
+  ],
+  image: {
+    url: "/activity.jpeg",
+    width: 1280,
+    height: 720,
+    alt: "Students participating in co-curricular activities at Universal Central School, Mahabubnagar",
+  },
+});
 
 const CO_CURRICULARS = [
   {
@@ -70,8 +90,43 @@ const SCIENCE_LAB_GALLERY = [
 
 export default function StudentLifePage() {
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            type: "WebPage",
+            name: "Student Life & Campus Facilities — Universal Central School, Mahabubnagar",
+            description:
+              "Co-curricular programmes, library, science lab, computer lab, assembly courtyard, and safe campuses in Mahabubnagar.",
+            path: "/student-life",
+            image: "/activity.jpeg",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Student Life", path: "/student-life" },
+          ]),
+          buildImageObjectsJsonLd([
+            {
+              src: "/images/ucs/facilities/school-library-students-reading.webp",
+              name: "School Library at Universal Central School, Mahabubnagar",
+              caption: "Students reading books together around a library table.",
+            },
+            {
+              src: "/images/ucs/computer-lab-students-using-computers.webp",
+              name: "Computer Laboratory at Universal Central School, Mahabubnagar",
+              caption: "Students using desktop computers during supervised computing sessions.",
+            },
+            {
+              src: "/images/ucs/science-lab-anatomical-model-demonstration.webp",
+              name: "Science Laboratory at Universal Central School, Mahabubnagar",
+              caption: "Students demonstrating anatomical models in the science laboratory.",
+            },
+          ]),
+        ]}
+      />
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — STUDENT LIFE & CAMPUS
@@ -91,6 +146,12 @@ export default function StudentLifePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:px-8">
           <div className="max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Student Life" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -473,7 +534,7 @@ export default function StudentLifePage() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--ucs-border)]">
                   <Image
                     src="/school.png"
-                    alt="Universal Central School campus grounds"
+                    alt="Universal Central School campus grounds in Mahabubnagar, Telangana"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover object-center"
@@ -530,7 +591,9 @@ export default function StudentLifePage() {
         </div>
       </section>
 
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }

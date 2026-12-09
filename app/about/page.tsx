@@ -4,18 +4,54 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AlumniSpotlight from "@/components/AlumniSpotlight";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us | Universal Central School",
+/*
+ * TODO (School Administration Confirmation Required):
+ * - Add Principal's verified full name, photograph, and approved biography (for Person schema).
+ * - Confirm official school board/recognition details, exact street/door numbers, PIN codes, and school hours.
+ */
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us | Heritage Since 1994 in Mahabubnagar",
   description:
-    "Discover the history, ethos, and vision of Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding young learners from Nursery to Grade VII since 1994.",
-};
+    "Discover the history, ethos, and vision of Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ learners from Nursery to Grade VII since 1994.",
+  path: "/about",
+  keywords: [
+    "Universal Central School history",
+    "Schools in Mahabubnagar since 1994",
+    "Principal message Universal Central School",
+  ],
+});
 
 export default function AboutPage() {
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            type: "AboutPage",
+            name: "About Universal Central School (UCS), Mahabubnagar",
+            description:
+              "History, mission, educational philosophy, and 30+ year journey of Universal Central School in Mahabubnagar, Telangana.",
+            path: "/about",
+            image: "/school.png",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Home", href: undefined, path: "/" } as never,
+            { name: "About Us", path: "/about" },
+          ].map((item) => ({ name: item.name, path: item.path }))),
+        ]}
+      />
       {/* Shared Adaptive Navbar */}
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           1. CINEMATIC ABOUT HERO — ADAPTIVE THEME
@@ -38,6 +74,12 @@ export default function AboutPage() {
         <div className="relative mx-auto grid min-h-[calc(90svh-5rem)] max-w-7xl items-center gap-10 sm:gap-12 px-4 sm:px-6 py-12 sm:py-16 lg:grid-cols-2 lg:px-8 lg:py-20">
           {/* Left Column: Heading & Mission */}
           <div className="relative z-20 max-w-2xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "About Us" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 sm:gap-3 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -124,7 +166,7 @@ export default function AboutPage() {
                     src="/ucs-logo.png"
                     alt="Universal Central School crest"
                     fill
-                    priority
+                    loading="eager"
                     sizes="96px"
                     className="object-contain p-1.5"
                   />
@@ -610,7 +652,7 @@ export default function AboutPage() {
               <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] sm:rounded-[2rem]">
                 <Image
                   src="/school.png"
-                  alt="Universal Central School campus today"
+                  alt="Universal Central School campus today in Mahabubnagar, Telangana"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -681,37 +723,10 @@ export default function AboutPage() {
         </div>
       </section>
 
+      </main>
+
       {/* Shared Footer */}
       <Footer />
-
-      {/* =========================================================
-          ANIMATIONS & ACCESSIBILITY
-      ========================================================= */}
-      <style>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-16px);
-          }
-        }
-
-        html {
-          scroll-behavior: smooth;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          *,
-          ::before,
-          ::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
-          }
-        }
-      `}</style>
-    </main>
+    </div>
   );
 }

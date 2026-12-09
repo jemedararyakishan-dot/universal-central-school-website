@@ -75,7 +75,7 @@ export default function Navbar() {
               alt="Universal Central School logo"
               fill
               sizes="48px"
-              priority
+              loading="eager"
               className="object-contain p-1"
             />
           </div>
@@ -99,6 +99,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={`relative px-2.5 py-1.5 rounded-lg transition-colors duration-200 hover:text-[var(--ucs-gold-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ucs-gold)] ${
                   active
                     ? "font-semibold text-[var(--ucs-text-primary)]"
@@ -161,13 +162,14 @@ export default function Navbar() {
             className="absolute right-3 top-20 sm:right-4 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--ucs-border-menu)] bg-[var(--ucs-bg-menu)] p-3 shadow-2xl backdrop-blur-xl transition-all"
             onClick={(e) => e.stopPropagation()}
           >
-            <nav className="flex flex-col space-y-1">
+            <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
               {NAV_ITEMS.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     onClick={() => setIsOpen(false)}
                     className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                       active

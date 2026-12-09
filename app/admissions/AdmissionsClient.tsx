@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqSection from "@/components/FaqSection";
+import { ADMISSIONS_FAQS } from "@/lib/seo";
 
 const GRADES = [
   "Nursery",
@@ -84,8 +87,10 @@ export default function AdmissionsPage() {
   };
 
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — ADMISSIONS
@@ -105,6 +110,12 @@ export default function AdmissionsPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:px-8">
           <div className="max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Admissions" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -296,7 +307,7 @@ export default function AdmissionsPage() {
 
           <div className="mt-10 rounded-[2rem] sm:rounded-[2.5rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] p-6 sm:p-10 md:p-12 shadow-xl">
             {submitted ? (
-              <div className="py-12 text-center">
+              <div role="status" aria-live="polite" className="py-12 text-center">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
                   <span className="text-3xl">✓</span>
                 </div>
@@ -331,10 +342,14 @@ export default function AdmissionsPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                    <label
+                      htmlFor="admissions-parent-name"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                    >
                       Parent / Guardian Name *
                     </label>
                     <input
+                      id="admissions-parent-name"
                       type="text"
                       required
                       placeholder="e.g. Ramesh Kumar"
@@ -345,10 +360,14 @@ export default function AdmissionsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                    <label
+                      htmlFor="admissions-student-name"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                    >
                       Student Full Name *
                     </label>
                     <input
+                      id="admissions-student-name"
                       type="text"
                       required
                       placeholder="e.g. Ananya Kumar"
@@ -361,10 +380,14 @@ export default function AdmissionsPage() {
 
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                    <label
+                      htmlFor="admissions-grade"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                    >
                       Grade Applying For *
                     </label>
                     <select
+                      id="admissions-grade"
                       value={formData.grade}
                       onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
                       className="w-full rounded-xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-page)] px-4 py-3 text-sm text-[var(--ucs-text-primary)] focus:border-[var(--ucs-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--ucs-gold)]"
@@ -378,10 +401,14 @@ export default function AdmissionsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                    <label
+                      htmlFor="admissions-branch"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                    >
                       Preferred Branch Location *
                     </label>
                     <select
+                      id="admissions-branch"
                       value={formData.branch}
                       onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
                       className="w-full rounded-xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-page)] px-4 py-3 text-sm text-[var(--ucs-text-primary)] focus:border-[var(--ucs-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--ucs-gold)]"
@@ -394,10 +421,14 @@ export default function AdmissionsPage() {
 
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                    <label
+                      htmlFor="admissions-phone"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                    >
                       Mobile / Phone Number *
                     </label>
                     <input
+                      id="admissions-phone"
                       type="tel"
                       required
                       placeholder="+91 98765 43210"
@@ -408,10 +439,14 @@ export default function AdmissionsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                    <label
+                      htmlFor="admissions-email"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                    >
                       Email Address (Optional)
                     </label>
                     <input
+                      id="admissions-email"
                       type="email"
                       placeholder="parent@example.com"
                       value={formData.email}
@@ -422,10 +457,14 @@ export default function AdmissionsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2">
+                  <label
+                    htmlFor="admissions-message"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[var(--ucs-text-primary)] mb-2"
+                  >
                     Additional Information / Queries
                   </label>
                   <textarea
+                    id="admissions-message"
                     rows={4}
                     placeholder="Tell us about your child's interests or any specific questions for the school office..."
                     value={formData.message}
@@ -435,7 +474,11 @@ export default function AdmissionsPage() {
                 </div>
 
                 {errorMsg && (
-                  <div className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-400">
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-xs text-red-700 dark:text-red-300"
+                  >
                     {errorMsg}
                   </div>
                 )}
@@ -455,7 +498,19 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
+      <FaqSection
+        id="admissions-faq"
+        eyebrow="04 / Admissions Questions"
+        title="Admissions"
+        titleAccent="FAQ."
+        intro="Answers to common parent questions about Nursery to Grade VII admissions at Universal Central School in Mahabubnagar."
+        faqs={ADMISSIONS_FAQS}
+        sectionClassName="bg-[var(--ucs-bg-section-alt)]"
+      />
+
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }

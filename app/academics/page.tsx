@@ -3,12 +3,32 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildAcademicsProgramsJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Academics | Universal Central School",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Academics & Curriculum | Nursery to Grade VII in Mahabubnagar",
   description:
-    "Explore the academic philosophy and curriculum framework of Universal Central School, Mahabubnagar. Foundational learning from Nursery to Grade VII in English Medium.",
-};
+    "Explore the English Medium academic curriculum at Universal Central School, Mahabubnagar — Pre-Primary (Nursery, LKG, UKG), Primary (Classes 1–5), and Upper Primary (Classes 6–7).",
+  path: "/academics",
+  keywords: [
+    "English medium curriculum Mahabubnagar",
+    "Nursery LKG UKG school Mahabubnagar",
+    "Primary and upper primary education Mahabubnagar",
+  ],
+  image: {
+    url: "/classroom.jpeg",
+    width: 1600,
+    height: 1200,
+    alt: "Students in an English Medium classroom at Universal Central School, Mahabubnagar",
+  },
+});
 
 const STAGES = [
   {
@@ -114,8 +134,27 @@ const CORE_AREAS = [
 
 export default function AcademicsPage() {
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            type: "WebPage",
+            name: "Academics & Curriculum — Universal Central School, Mahabubnagar",
+            description:
+              "Structured English Medium learning wings from Nursery to Grade VII at Universal Central School in Mahabubnagar, Telangana.",
+            path: "/academics",
+            image: "/classroom.jpeg",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Academics", path: "/academics" },
+          ]),
+          buildAcademicsProgramsJsonLd(),
+        ]}
+      />
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — ACADEMIC EXCELLENCE
@@ -135,6 +174,12 @@ export default function AcademicsPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:px-8">
           <div className="max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Academics" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -339,21 +384,21 @@ export default function AcademicsPage() {
 
               <div className="mt-8 space-y-4">
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5 backdrop-blur-md">
-                  <h4 className="text-base font-semibold text-[#DFB76C]">Exhibitions & Science Demonstrations</h4>
+                  <h3 className="text-base font-semibold text-[#DFB76C]">Exhibitions & Science Demonstrations</h3>
                   <p className="mt-1 text-xs sm:text-sm text-white/65">
                     Students collaborate on physical working models, charts, and science demonstrations that cultivate curiosity.
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5 backdrop-blur-md">
-                  <h4 className="text-base font-semibold text-[#DFB76C]">Public Speaking & Recitation</h4>
+                  <h3 className="text-base font-semibold text-[#DFB76C]">Public Speaking & Recitation</h3>
                   <p className="mt-1 text-xs sm:text-sm text-white/65">
                     Daily morning assembly talks, poetry recitations (Padyam Bhavam), and storytelling build articulate, confident voices.
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5 backdrop-blur-md">
-                  <h4 className="text-base font-semibold text-[#DFB76C]">Mathematical Rigor & Olympiad Support</h4>
+                  <h3 className="text-base font-semibold text-[#DFB76C]">Mathematical Rigor & Olympiad Support</h3>
                   <p className="mt-1 text-xs sm:text-sm text-white/65">
                     Encouraging participation in state competitions like the Ramanujan Maths Talent Test and SKK Olympiad to instill a love for numbers.
                   </p>
@@ -365,7 +410,7 @@ export default function AcademicsPage() {
               <div className="relative h-full w-full overflow-hidden rounded-[1.65rem] sm:rounded-[2.15rem]">
                 <Image
                   src="/classroom.jpeg"
-                  alt="Universal Central School classroom learning atmosphere"
+                  alt="Universal Central School classroom learning atmosphere in Mahabubnagar"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -425,7 +470,9 @@ export default function AcademicsPage() {
         </div>
       </section>
 
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 type GalleryCategory = "all" | "campus" | "activities" | "achievements";
 
@@ -131,14 +132,25 @@ export default function GalleryPage() {
   const [activeTab, setActiveTab] = useState<GalleryCategory>("all");
   const [lightboxImage, setLightboxImage] = useState<GalleryItem | null>(null);
 
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxImage(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxImage]);
+
   const filteredItems =
     activeTab === "all"
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === activeTab);
 
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — VISUAL ARCHIVE
@@ -158,6 +170,12 @@ export default function GalleryPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:px-8">
           <div className="max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Gallery" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -213,21 +231,23 @@ export default function GalleryPage() {
           {/* Gallery Photo Grid */}
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 onClick={() => setLightboxImage(item)}
-                className="group relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-[var(--ucs-gold)] hover:shadow-xl"
+                aria-label={`Open photograph: ${item.title}`}
+                className="group relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-[var(--ucs-border)] bg-[var(--ucs-bg-card)] text-left shadow-sm transition duration-500 hover:-translate-y-1.5 hover:border-[var(--ucs-gold)] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ucs-gold)]"
               >
                 <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
                   <Image
                     src={item.src}
-                    alt={item.title}
+                    alt={`${item.title} — ${item.caption}`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={`object-cover ${item.objectPosition || "object-center"} transition duration-700 group-hover:scale-105`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#060E20]/80 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition duration-300" />
-                  <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white/80 backdrop-blur-md transition group-hover:scale-110 group-hover:bg-[var(--ucs-gold)] group-hover:text-[#0B1733]">
+                  <div aria-hidden="true" className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white/80 backdrop-blur-md transition group-hover:scale-110 group-hover:bg-[var(--ucs-gold)] group-hover:text-[#0B1733]">
                     <span className="text-sm">⤢</span>
                   </div>
                 </div>
@@ -236,14 +256,14 @@ export default function GalleryPage() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ucs-gold-text)]">
                     {item.category.toUpperCase()}
                   </p>
-                  <h3 className="mt-1 text-base sm:text-lg font-semibold text-[var(--ucs-text-primary)]">
+                  <h2 className="mt-1 text-base sm:text-lg font-semibold text-[var(--ucs-text-primary)]">
                     {item.title}
-                  </h3>
+                  </h2>
                   <p className="mt-1.5 text-xs text-[var(--ucs-text-muted)] line-clamp-2">
                     {item.caption}
                   </p>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -254,6 +274,9 @@ export default function GalleryPage() {
       ========================================================= */}
       {lightboxImage && lightboxImage.src && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.title}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-fadeIn"
           onClick={() => setLightboxImage(null)}
         >
@@ -265,7 +288,7 @@ export default function GalleryPage() {
               type="button"
               onClick={() => setLightboxImage(null)}
               aria-label="Close photo preview"
-              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black transition"
+              className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A853]"
             >
               ✕
             </button>
@@ -273,7 +296,7 @@ export default function GalleryPage() {
             <div className="relative h-[60vh] sm:h-[70vh] w-full">
               <Image
                 src={lightboxImage.src}
-                alt={lightboxImage.title}
+                alt={`${lightboxImage.title} — ${lightboxImage.caption}`}
                 fill
                 sizes="95vw"
                 className="object-contain"
@@ -326,7 +349,9 @@ export default function GalleryPage() {
         </div>
       </section>
 
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }

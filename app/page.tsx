@@ -1,15 +1,55 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AlumniSpotlight from "@/components/AlumniSpotlight";
 import LifeShowcaseCarousel from "@/components/LifeShowcaseCarousel";
+import FaqSection from "@/components/FaqSection";
+import JsonLd from "@/components/JsonLd";
+import {
+  HOME_FAQS,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title:
+    "Universal Central School (UCS) | English Medium School in Mahabubnagar",
+  description:
+    "Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ students from Nursery to Grade VII in English Medium since 1994 at Mettugadda and Sri Ramakrishna Colony.",
+  path: "/",
+  keywords: [
+    "Universal Central School Telangana",
+    "Best English medium primary school Mahabubnagar",
+    "Mettugadda school Mahabubnagar",
+    "Yenugonda Sri Ramakrishna Colony school",
+    "Nursery to Grade 7 Mahabubnagar",
+  ],
+});
 
 export default function Home() {
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            type: "WebPage",
+            name: "Universal Central School (UCS) — Mahabubnagar, Telangana",
+            description:
+              "Official homepage of Universal Central School in Mahabubnagar, Telangana. English Medium learning from Nursery to Grade VII since 1994.",
+            path: "/",
+            image: "/school.png",
+          }),
+          buildFaqJsonLd(HOME_FAQS),
+        ]}
+      />
+
       {/* Shared Adaptive Navbar */}
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — ADAPTIVE 3D COMPOSITION
@@ -39,7 +79,7 @@ export default function Home() {
             <div className="mb-5 sm:mb-7 inline-flex items-center gap-2.5 sm:gap-3 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
-                Established 1994
+                Established 1994 · Mahabubnagar
               </span>
             </div>
 
@@ -54,8 +94,9 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-lg text-sm sm:text-base md:text-lg leading-6 sm:leading-7 text-[var(--ucs-text-secondary)]">
-              A place where curiosity becomes confidence, classrooms become
-              experiences, and every child begins building their future.
+              Serving families in Mahabubnagar, Telangana since 1994 — a place
+              where curiosity becomes confidence, classrooms become experiences,
+              and every child from Nursery to Grade VII begins building their future.
             </p>
 
             <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
@@ -118,9 +159,9 @@ export default function Home() {
               <div className="relative h-full w-full overflow-hidden rounded-[1.45rem] sm:rounded-[1.65rem]">
                 <Image
                   src="/school.png"
-                  alt="Universal Central School campus"
+                  alt="Universal Central School campus building in Mahabubnagar, Telangana"
                   fill
-                  priority
+                  preload
                   sizes="(max-width: 1024px) 90vw, 50vw"
                   className="object-cover"
                 />
@@ -206,7 +247,7 @@ export default function Home() {
               <div className="relative h-full w-full overflow-hidden rounded-[1.45rem] sm:rounded-[1.65rem]">
                 <Image
                   src="/classroom.jpeg"
-                  alt="Students learning in a Universal Central School classroom"
+                  alt="Students learning in a Universal Central School English Medium classroom in Mahabubnagar"
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover"
@@ -421,7 +462,7 @@ export default function Home() {
               <div className="relative h-full w-full overflow-hidden rounded-[1.45rem] sm:rounded-[1.65rem]">
                 <Image
                   src="/activity.jpeg"
-                  alt="Students participating in a school activity"
+                  alt="Universal Central School students participating in co-curricular activities in Mahabubnagar"
                   fill
                   sizes="(max-width: 768px) 100vw, 60vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
@@ -515,6 +556,19 @@ export default function Home() {
       </section>
 
       {/* =========================================================
+          SECTION 05B: QUICK FACTS & FREQUENTLY ASKED QUESTIONS (AEO/GEO)
+      ========================================================= */}
+      <FaqSection
+        id="faq"
+        eyebrow="04 / Parent Guide & Quick Answers"
+        title="About UCS in"
+        titleAccent="Mahabubnagar."
+        intro="Key verified facts about Universal Central School (UCS) for parents searching for primary and upper primary English Medium education in Mahabubnagar, Telangana."
+        faqs={HOME_FAQS}
+        sectionClassName="bg-[var(--ucs-bg-page)]"
+      />
+
+      {/* =========================================================
           SECTION 06: ADMISSIONS
       ========================================================= */}
       <section id="admissions" className="bg-[var(--ucs-admissions-outer-bg)] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 transition-colors duration-300">
@@ -555,28 +609,10 @@ export default function Home() {
         </div>
       </section>
 
+      </main>
+
       {/* Shared Footer */}
       <Footer />
-
-      {/* =========================================================
-          ANIMATION ENGINE
-      ========================================================= */}
-      <style>{`
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-
-          50% {
-            transform: translateY(-18px);
-          }
-        }
-
-        html {
-          scroll-behavior: smooth;
-        }
-      `}</style>
-
-    </main>
+    </div>
   );
 }

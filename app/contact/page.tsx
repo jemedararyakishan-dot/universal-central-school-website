@@ -1,12 +1,44 @@
 import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Universal Central School",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us | Mettugadda & Sri Ramakrishna Colony, Mahabubnagar",
   description:
-    "Contact Universal Central School, Mahabubnagar. Campus addresses at Mettugadda and Sri Ramakrishna Colony, direct phone numbers, email, and location guidance.",
-};
+    "Contact Universal Central School in Mahabubnagar, Telangana. Campus locations at Mettugadda and Sri Ramakrishna Colony (Yenugonda), telephone +91 9848228013 & +91 7842383082, and Google Maps directions.",
+  path: "/contact",
+  keywords: [
+    "Universal Central School phone number",
+    "Universal Central School Mettugadda address",
+    "Universal Central School Sri Ramakrishna Colony Yenugonda",
+  ],
+});
 
 export default function ContactPage() {
-  return <ContactClient />;
+  return (
+    <>
+      <JsonLd
+        data={[
+          buildWebPageJsonLd({
+            type: "ContactPage",
+            name: "Contact Universal Central School — Mahabubnagar, Telangana",
+            description:
+              "Official contact details, campus branch locations, Google Maps links, and written enquiry form for Universal Central School in Mahabubnagar.",
+            path: "/contact",
+            image: "/school.png",
+          }),
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact Us", path: "/contact" },
+          ]),
+        ]}
+      />
+      <ContactClient />
+    </>
+  );
 }

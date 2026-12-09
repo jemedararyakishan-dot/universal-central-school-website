@@ -42,7 +42,7 @@ export default function PhotoPlaceholder({
           src={src}
           alt={alt || title}
           fill
-          priority={priority}
+          preload={priority}
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover"
         />

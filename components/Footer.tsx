@@ -27,9 +27,9 @@ export default function Footer() {
               />
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
               Universal Central School
-            </h3>
+            </h2>
 
             <p className="mt-2.5 sm:mt-3 max-w-sm text-xs sm:text-sm leading-5 sm:leading-6 text-white/60">
               Guiding young learners from Nursery to Grade VII since 1994. Built on clarity, care, character, and foundational excellence.
@@ -73,7 +73,7 @@ export default function Footer() {
               Quick Links
             </p>
 
-            <nav className="mt-4 sm:mt-5 space-y-2.5 text-xs sm:text-sm text-white/65">
+            <nav aria-label="Footer Navigation" className="mt-4 sm:mt-5 space-y-2.5 text-xs sm:text-sm text-white/65">
               <Link href="/" className="block hover:text-[#DFB76C] transition-colors">
                 Home
               </Link>
@@ -174,9 +174,9 @@ export default function Footer() {
                 </svg>
                 <span>Campus Locations · Mahabubnagar</span>
               </div>
-              <h4 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-white">
                 Visit Universal Central School
-              </h4>
+              </h2>
               <p className="mt-1 text-xs sm:text-sm text-white/60 max-w-xl">
                 Parents and visitors are welcome during regular operational hours. Open your preferred branch directly in Google Maps for live GPS navigation.
               </p>
@@ -206,9 +206,9 @@ export default function Footer() {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#DFB76C]">
                       Branch Campus 01
                     </span>
-                    <h5 className="text-base sm:text-lg font-bold text-white leading-tight">
+                    <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
                       Mettugadda Branch
-                    </h5>
+                    </h3>
                   </div>
                 </div>
 
@@ -255,9 +255,9 @@ export default function Footer() {
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#DFB76C]">
                       Branch Campus 02
                     </span>
-                    <h5 className="text-base sm:text-lg font-bold text-white leading-tight">
+                    <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
                       Sri Ramakrishna Colony
-                    </h5>
+                    </h3>
                   </div>
                 </div>
 

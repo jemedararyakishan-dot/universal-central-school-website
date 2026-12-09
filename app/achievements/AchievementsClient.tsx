@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { ACHIEVEMENTS, AchievementItem } from "@/data/achievements";
 
 type CategoryFilter = "all" | "olympiad" | "mathematics" | "cultural" | "quiz";
@@ -19,7 +20,16 @@ const CATEGORIES: { label: string; value: CategoryFilter }[] = [
 
 export default function AchievementsPage() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedImage]);
 
   const filteredAchievements =
     activeCategory === "all"
@@ -27,8 +37,10 @@ export default function AchievementsPage() {
       : ACHIEVEMENTS.filter((item) => item.category === activeCategory);
 
   return (
-    <main className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
+    <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
       <Navbar />
+
+      <main id="main-content">
 
       {/* =========================================================
           HERO — ACHIEVEMENTS ARCHIVE
@@ -48,6 +60,12 @@ export default function AchievementsPage() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-12 sm:py-16 md:py-20 lg:px-8">
           <div className="max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Achievements" },
+              ]}
+            />
             <div className="mb-5 sm:mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ucs-gold-badge-border)] bg-[var(--ucs-gold-badge-bg)] px-3.5 sm:px-4 py-1.5 sm:py-2 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--ucs-green)]" />
               <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[var(--ucs-gold-text-contrast)]">
@@ -139,17 +157,26 @@ export default function AchievementsPage() {
                 {/* Image Section */}
                 <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
                   {item.images.length > 0 ? (
-                    <div className="relative h-full w-full">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedImage({
+                          src: item.images[0],
+                          alt: `${item.title} — ${item.event} at Universal Central School, Mahabubnagar`,
+                        })
+                      }
+                      aria-label={`View larger photograph of ${item.title}`}
+                      className="relative block h-full w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ucs-gold)]"
+                    >
                       <Image
                         src={item.images[0]}
-                        alt={item.title}
+                        alt={`${item.title} — ${item.event} at Universal Central School, Mahabubnagar`}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover transition duration-700 group-hover:scale-105 cursor-pointer"
-                        onClick={() => setSelectedImage(item.images[0])}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#060E20]/90 via-[#060E20]/30 to-transparent" />
-                    </div>
+                    </button>
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-slate-800 text-xs text-white/50">
                       Photo Archive in Processing
@@ -223,7 +250,13 @@ export default function AchievementsPage() {
                           <button
                             key={imgIdx}
                             type="button"
-                            onClick={() => setSelectedImage(img)}
+                            onClick={() =>
+                              setSelectedImage({
+                                src: img,
+                                alt: `${item.title} photograph ${imgIdx + 1} — Universal Central School, Mahabubnagar`,
+                              })
+                            }
+                            aria-label={`Open ${item.title} photo ${imgIdx + 1}`}
                             className="relative h-14 w-20 overflow-hidden rounded-lg border border-[var(--ucs-border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ucs-gold)] hover:opacity-80 transition"
                           >
                             <Image
@@ -250,6 +283,9 @@ export default function AchievementsPage() {
       ========================================================= */}
       {selectedImage && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.alt}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-fadeIn"
           onClick={() => setSelectedImage(null)}
         >
@@ -261,14 +297,14 @@ export default function AchievementsPage() {
               type="button"
               onClick={() => setSelectedImage(null)}
               aria-label="Close image modal"
-              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black transition"
+              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A853]"
             >
               ✕
             </button>
             <div className="relative h-[65vh] sm:h-[75vh] w-full">
               <Image
-                src={selectedImage}
-                alt="Achievement view"
+                src={selectedImage.src}
+                alt={selectedImage.alt}
                 fill
                 sizes="90vw"
                 className="object-contain p-2"
@@ -318,7 +354,9 @@ export default function AchievementsPage() {
         </div>
       </section>
 
+      </main>
+
       <Footer />
-    </main>
+    </div>
   );
 }
