@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us | Mettugadda & Sri Ramakrishna Colony, Mahabubnagar",
   description:
-    "Contact Universal Central School in Mahabubnagar, Telangana. Campus locations at Mettugadda and Sri Ramakrishna Colony (Yenugonda), telephone +91 9848228013 & +91 7842383082, and Google Maps directions.",
+    "Contact Universal Central School, Mahabubnagar: Mettugadda (+91 9848228013) and Sri Ramakrishna Colony, Yenugonda (+91 7842383082) campuses, with directions.",
   path: "/contact",
   keywords: [
     "Universal Central School phone number",

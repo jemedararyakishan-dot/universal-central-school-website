@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/school.png",
-        width: 1184,
-        height: 864,
+        url: "/school-og.jpg",
+        width: 1200,
+        height: 875,
         alt: "Universal Central School campus in Mahabubnagar, Telangana",
       },
     ],
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     title: `${SCHOOL_NAME} | English Medium School in Mahabubnagar`,
     description:
       "Guiding young learners from Nursery to Grade VII in Mahabubnagar, Telangana since 1994.",
-    images: ["/school.png"],
+    images: ["/school-og.jpg"],
   },
   ...(googleVerificationToken
     ? {

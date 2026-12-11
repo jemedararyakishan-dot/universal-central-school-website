@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Student Achievements & Honours | Mahabubnagar",
   description:
-    "Official student achievement archive for Universal Central School, Mahabubnagar — SKK International Olympiad State 1st Prize, Abacus Champions, Ramanujan Maths Talent Test, and Pillalamari Balotsavam.",
+    "Student achievements at Universal Central School, Mahabubnagar: SKK Olympiad State 1st Prize, Abacus champions, Ramanujan Maths Talent Test and more.",
   path: "/achievements",
   keywords: [
     "Universal Central School achievements",
