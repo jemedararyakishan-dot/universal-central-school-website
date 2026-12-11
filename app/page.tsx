@@ -18,13 +18,13 @@ export const metadata: Metadata = buildPageMetadata({
   title:
     "Universal Central School (UCS) | English Medium School in Mahabubnagar",
   description:
-    "Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ students from Nursery to Grade VII in English Medium since 1994 at Mettugadda and Sri Ramakrishna Colony.",
+    "Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ students from Nursery to Grade VII in English Medium since 1994 at Mettugadda and Sri Rama Krishna Colony.",
   path: "/",
   keywords: [
     "Universal Central School Telangana",
     "Best English medium primary school Mahabubnagar",
     "Mettugadda school Mahabubnagar",
-    "Yenugonda Sri Ramakrishna Colony school",
+    "Yenugonda Sri Rama Krishna Colony school",
     "Nursery to Grade 7 Mahabubnagar",
   ],
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -157,6 +158,12 @@ export default function ContactPage() {
               <div className="mt-6 pt-5 border-t border-[var(--ucs-border-subtle)] text-xs text-[var(--ucs-text-muted)]">
                 Classes: Nursery to Grade VII · English Medium
               </div>
+              <Link
+                href="/branches/mettugadda"
+                className="mt-3 inline-flex text-xs font-semibold text-[var(--ucs-gold-text)] hover:underline"
+              >
+                Mettugadda branch details →
+              </Link>
             </div>
 
             {/* Branch 2 */}
@@ -165,14 +172,20 @@ export default function ContactPage() {
                 Branch Location 02
               </span>
               <h3 className="mt-4 text-2xl font-semibold text-[var(--ucs-text-primary)]">
-                Sri Ramakrishna Colony
+                Sri Rama Krishna Colony
               </h3>
               <p className="mt-2 text-sm text-[var(--ucs-text-secondary)] leading-relaxed">
-                Universal Central School, Sri Ramakrishna Colony, Yenugonda, Mahabubnagar, Telangana, India.
+                Universal Central School, Sri Rama Krishna Colony, Yenugonda, Mahabubnagar, Telangana, India.
               </p>
               <div className="mt-6 pt-5 border-t border-[var(--ucs-border-subtle)] text-xs text-[var(--ucs-text-muted)]">
                 Classes: Nursery to Grade VII · English Medium
               </div>
+              <Link
+                href="/branches/sri-rama-krishna-colony"
+                className="mt-3 inline-flex text-xs font-semibold text-[var(--ucs-gold-text)] hover:underline"
+              >
+                Yenugonda branch details →
+              </Link>
             </div>
 
             {/* Direct Channels */}
@@ -363,7 +376,7 @@ export default function ContactPage() {
                         >
                           <option value="Either Branch">Either Branch</option>
                           <option value="Mettugadda">Mettugadda Branch</option>
-                          <option value="Sri Ramakrishna Colony">Sri Ramakrishna Colony (Yenugonda)</option>
+                          <option value="Sri Rama Krishna Colony">Sri Rama Krishna Colony (Yenugonda)</option>
                         </select>
                       </div>
                     </div>
@@ -421,7 +434,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="text-sm font-bold text-[var(--ucs-text-primary)]">Campus Walk-ins</h3>
                   <p className="mt-1 text-xs text-[var(--ucs-text-muted)] leading-relaxed">
-                    Parents and guardians wishing to visit during regular operational hours are invited to check in at the main gate reception of either the Mettugadda or Sri Ramakrishna Colony campus.
+                    Parents and guardians wishing to visit during regular operational hours are invited to check in at the main gate reception of either the Mettugadda or Sri Rama Krishna Colony campus.
                   </p>
                 </div>
 
@@ -460,7 +473,7 @@ export default function ContactPage() {
         eyebrow="04 / Visiting & Contact FAQ"
         title="Reaching UCS"
         titleAccent="Campuses."
-        intro="Quick answers about contacting or visiting Universal Central School's Mettugadda and Sri Ramakrishna Colony campuses in Mahabubnagar."
+        intro="Quick answers about contacting or visiting Universal Central School's Mettugadda and Sri Rama Krishna Colony campuses in Mahabubnagar."
         faqs={CONTACT_FAQS}
         sectionClassName="bg-[var(--ucs-bg-page)]"
       />

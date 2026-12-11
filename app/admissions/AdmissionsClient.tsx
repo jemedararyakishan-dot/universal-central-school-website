@@ -414,7 +414,7 @@ export default function AdmissionsPage() {
                       className="w-full rounded-xl border border-[var(--ucs-border)] bg-[var(--ucs-bg-page)] px-4 py-3 text-sm text-[var(--ucs-text-primary)] focus:border-[var(--ucs-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--ucs-gold)]"
                     >
                       <option value="Mettugadda">Mettugadda Branch</option>
-                      <option value="Sri Ramakrishna Colony">Sri Ramakrishna Colony (Yenugonda)</option>
+                      <option value="Sri Rama Krishna Colony">Sri Rama Krishna Colony (Yenugonda)</option>
                     </select>
                   </div>
                 </div>

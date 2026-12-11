@@ -694,7 +694,7 @@ export default function AboutPage() {
                 <dt className="font-semibold text-[var(--ucs-text-primary)]">Campuses</dt>
                 <dd className="mt-1 text-[var(--ucs-text-secondary)]">
                   <Link href="/contact" className="underline decoration-[var(--ucs-gold)]/50 hover:text-[var(--ucs-gold-text)]">
-                    Mettugadda &amp; Sri Ramakrishna Colony (Yenugonda), Mahabubnagar
+                    Mettugadda &amp; Sri Rama Krishna Colony (Yenugonda), Mahabubnagar
                   </Link>
                 </dd>
               </div>

@@ -158,5 +158,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: [`${SITE_URL}/school.png`],
     },
+    {
+      url: `${SITE_URL}/branches/mettugadda`,
+      lastModified: getLastModified([
+        "app/branches/mettugadda/page.tsx",
+        "components/BranchPage.tsx",
+        "lib/seo.ts",
+      ]),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [`${SITE_URL}/school.png`],
+    },
+    {
+      url: `${SITE_URL}/branches/sri-rama-krishna-colony`,
+      lastModified: getLastModified([
+        "app/branches/sri-rama-krishna-colony/page.tsx",
+        "components/BranchPage.tsx",
+        "lib/seo.ts",
+      ]),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [`${SITE_URL}/school.png`],
+    },
   ];
 }

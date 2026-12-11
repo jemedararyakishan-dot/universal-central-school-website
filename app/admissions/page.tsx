@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "School Admissions in Mahabubnagar | Nursery to Grade VII",
   description:
-    "Admissions open for Nursery, LKG, UKG, and Classes 1 to 7 (English Medium) at Universal Central School, Mahabubnagar — Mettugadda and Sri Ramakrishna Colony campuses.",
+    "Admissions open for Nursery, LKG, UKG, and Classes 1 to 7 (English Medium) at Universal Central School, Mahabubnagar — Mettugadda and Sri Rama Krishna Colony campuses.",
   path: "/admissions",
   keywords: [
     "Universal Central School admissions",

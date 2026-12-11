@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: `%s | ${SCHOOL_NAME}`,
   },
   description:
-    "Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ young learners from Nursery to Grade VII in English Medium since 1994 across Mettugadda and Sri Ramakrishna Colony.",
+    "Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ young learners from Nursery to Grade VII in English Medium since 1994 across Mettugadda and Sri Rama Krishna Colony.",
   applicationName: SCHOOL_NAME,
   category: "education",
   alternates: {
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
       { url: "/favicon.ico" },
       { url: "/ucs-logo.png", sizes: "160x160", type: "image/png" },
     ],
-    apple: [{ url: "/ucs-logo.png", sizes: "160x160", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     title: `${SCHOOL_NAME} | English Medium School in Mahabubnagar`,

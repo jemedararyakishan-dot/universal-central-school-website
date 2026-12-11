@@ -110,12 +110,16 @@ export default function Footer() {
             <div className="mt-4 sm:mt-5 space-y-3 text-xs sm:text-sm text-white/65">
               <div>
                 <p className="font-medium text-white/90">Branch 1:</p>
-                <p className="text-white/60">Mettugadda, Mahabubnagar</p>
+                <Link href="/branches/mettugadda" className="text-white/60 hover:text-[#DFB76C] transition-colors">
+                  Mettugadda, Mahabubnagar
+                </Link>
               </div>
 
               <div>
                 <p className="font-medium text-white/90">Branch 2:</p>
-                <p className="text-white/60">Sri Ramakrishna Colony, Yenugonda</p>
+                <Link href="/branches/sri-rama-krishna-colony" className="text-white/60 hover:text-[#DFB76C] transition-colors">
+                  Sri Rama Krishna Colony, Yenugonda
+                </Link>
               </div>
 
               <div className="pt-1 space-y-1">
@@ -244,7 +248,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Campus 2: Sri Ramakrishna Colony */}
+            {/* Campus 2: Sri Rama Krishna Colony */}
             <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-5 sm:p-6 backdrop-blur-md transition-all duration-300 hover:border-[#D4A853]/60 hover:shadow-[0_8px_30px_rgba(212,168,83,0.12)]">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -256,7 +260,7 @@ export default function Footer() {
                       Branch Campus 02
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
-                      Sri Ramakrishna Colony
+                      Sri Rama Krishna Colony
                     </h3>
                   </div>
                 </div>
@@ -267,12 +271,12 @@ export default function Footer() {
               </div>
 
               <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed">
-                Universal Central School, Sri Ramakrishna Colony, Yenugonda, Mahabubnagar, Telangana, India.
+                Universal Central School, Sri Rama Krishna Colony, Yenugonda, Mahabubnagar, Telangana, India.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
                 <a
-                  href="https://www.google.com/maps/dir/?api=1&destination=Universal+Central+School+Sri+Ramakrishna+Colony+Yenugonda+Mahabubnagar"
+                  href="https://www.google.com/maps/dir/?api=1&destination=Universal+Central+School+Sri+Rama+Krishna+Colony+Yenugonda+Mahabubnagar"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4A853] via-[#DFB76C] to-[#C59B3F] px-4 py-2.5 text-xs font-bold text-[#060E20] shadow-sm transition-all duration-300 hover:scale-[1.02] hover:brightness-105 active:scale-[0.98]"

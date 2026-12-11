@@ -527,7 +527,7 @@ export default function StudentLifePage() {
                     Safe &amp; Secure Campuses
                   </h3>
                   <p className="mt-1 text-xs uppercase tracking-wider text-[var(--ucs-gold-text)]">
-                    Mettugadda &amp; Sri Ramakrishna Colony
+                    Mettugadda &amp; Sri Rama Krishna Colony
                   </p>
 
                   <p className="mt-3.5 text-xs sm:text-sm md:text-base leading-relaxed text-[var(--ucs-text-secondary)]">
@@ -546,7 +546,7 @@ export default function StudentLifePage() {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1B3D]/80 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-4 text-white">
                     <p className="text-xs font-semibold">Mahabubnagar, Telangana</p>
-                    <p className="text-[10px] text-white/70">Mettugadda &amp; Sri Ramakrishna Colony</p>
+                    <p className="text-[10px] text-white/70">Mettugadda &amp; Sri Rama Krishna Colony</p>
                   </div>
                 </div>
               </div>

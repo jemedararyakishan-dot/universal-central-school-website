@@ -10,14 +10,14 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us | Mettugadda & Sri Ramakrishna Colony, Mahabubnagar",
+  title: "Contact Us | Mettugadda & Sri Rama Krishna Colony, Mahabubnagar",
   description:
-    "Contact Universal Central School, Mahabubnagar: Mettugadda (+91 9848228013) and Sri Ramakrishna Colony, Yenugonda (+91 7842383082) campuses, with directions.",
+    "Contact Universal Central School, Mahabubnagar: Mettugadda (+91 9848228013) and Sri Rama Krishna Colony, Yenugonda (+91 7842383082) campuses, with directions.",
   path: "/contact",
   keywords: [
     "Universal Central School phone number",
     "Universal Central School Mettugadda address",
-    "Universal Central School Sri Ramakrishna Colony Yenugonda",
+    "Universal Central School Sri Rama Krishna Colony Yenugonda",
   ],
 });
 

@@ -20,23 +20,97 @@ export const BRANCHES = [
     name: "Universal Central School — Mettugadda Branch",
     shortName: "Mettugadda Branch",
     locality: "Mettugadda, Mahabubnagar",
-    fullAddress: "Universal Central School, Mettugadda, Mahabubnagar, Telangana, India",
+    fullAddress:
+      "H.No. 8-3-45, Opp: Venkateshwara Colony, Bus Stop, Teachers Colony Road, Mettugadda, Mahabubnagar, Telangana 509001",
+    streetAddress:
+      "H.No. 8-3-45, Opp: Venkateshwara Colony, Bus Stop, Teachers Colony Road, Mettugadda",
+    postalCode: "509001",
+    slug: "mettugadda",
+    pagePath: "/branches/mettugadda",
+    displayPhone: "+91 98482 28013",
+    geo: { latitude: 16.7509412, longitude: 78.0148848 },
     telephone: "+91-9848228013",
     mapsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=Universal+Central+School+Mettugadda+Mahabubnagar",
   },
   {
     id: "srk-colony",
-    name: "Universal Central School — Sri Ramakrishna Colony Branch",
-    shortName: "Sri Ramakrishna Colony (Yenugonda)",
-    locality: "Sri Ramakrishna Colony, Yenugonda, Mahabubnagar",
-    fullAddress:
-      "Universal Central School, Sri Ramakrishna Colony, Yenugonda, Mahabubnagar, Telangana, India",
+    name: "Universal Central School — Sri Rama Krishna Colony Branch",
+    shortName: "Sri Rama Krishna Colony (Yenugonda)",
+    locality: "Sri Rama Krishna Colony, Yenugonda, Mahabubnagar",
+    fullAddress: "Sri Rama Krishna Colony, Yenugonda, Mahabubnagar, Telangana 509001",
+    streetAddress: "Sri Rama Krishna Colony, Yenugonda",
+    postalCode: "509001",
+    slug: "sri-rama-krishna-colony",
+    pagePath: "/branches/sri-rama-krishna-colony",
+    displayPhone: "+91 78423 83082",
+    geo: { latitude: 16.7485734, longitude: 78.0324256 },
     telephone: "+91-7842383082",
     mapsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Universal+Central+School+Sri+Ramakrishna+Colony+Yenugonda+Mahabubnagar",
+      "https://www.google.com/maps/dir/?api=1&destination=Universal+Central+School+Sri+Rama+Krishna+Colony+Yenugonda+Mahabubnagar",
   },
 ] as const;
+
+export type Branch = (typeof BRANCHES)[number];
+
+/** Opening hours for both branches (Mon–Sat 8:00–18:00, Sun 9:30–17:30). */
+export const BRANCH_HOURS = [
+  { label: "Monday – Saturday", time: "8:00 AM – 6:00 PM" },
+  { label: "Sunday", time: "9:30 AM – 5:30 PM" },
+] as const;
+
+export function getBranchMapsPlaceUrl(branch: Branch) {
+  return `https://www.google.com/maps/search/?api=1&query=${branch.geo.latitude},${branch.geo.longitude}`;
+}
+
+export function buildBranchSchoolJsonLd(branch: Branch) {
+  const url = `${SITE_URL}${branch.pagePath}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": ["School", "EducationalOrganization"],
+    "@id": `${url}#school`,
+    name: branch.name,
+    alternateName: `Universal Central School ${branch.slug === "mettugadda" ? "Mettugadda" : "Yenugonda"}`,
+    url,
+    logo: `${SITE_URL}/ucs-logo.png`,
+    image: `${SITE_URL}/school.png`,
+    foundingDate: "1994",
+    email: SCHOOL_EMAIL,
+    telephone: branch.telephone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: branch.streetAddress,
+      addressLocality: "Mahabubnagar",
+      addressRegion: "Telangana",
+      postalCode: branch.postalCode,
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: branch.geo.latitude,
+      longitude: branch.geo.longitude,
+    },
+    hasMap: getBranchMapsPlaceUrl(branch),
+    openingHours: ["Mo-Sa 08:00-18:00", "Su 09:30-17:30"],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: "Sunday",
+        opens: "09:30",
+        closes: "17:30",
+      },
+    ],
+    areaServed: { "@type": "City", name: "Mahabubnagar" },
+    parentOrganization: { "@id": `${SITE_URL}/#school` },
+    sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
+  };
+}
 
 export interface FAQItem {
   question: string;
@@ -52,7 +126,7 @@ export const HOME_FAQS: FAQItem[] = [
   {
     question: "Where is Universal Central School located in Mahabubnagar?",
     answer:
-      "Universal Central School operates two campuses in Mahabubnagar, Telangana: the Mettugadda Branch and the Sri Ramakrishna Colony Branch in Yenugonda.",
+      "Universal Central School operates two campuses in Mahabubnagar, Telangana: the Mettugadda Branch and the Sri Rama Krishna Colony Branch in Yenugonda.",
   },
   {
     question: "When was Universal Central School established?",
@@ -82,7 +156,7 @@ export const HOME_FAQS: FAQItem[] = [
   {
     question: "How can parents enquire about school admissions in Mahabubnagar?",
     answer:
-      "Parents can submit an online enquiry on the Admissions page, use the website enquiry assistant, call the school office at +91 9848228013 or +91 7842383082, email info@universalcentralschool.in, or visit either the Mettugadda or Sri Ramakrishna Colony campus during regular operational hours.",
+      "Parents can submit an online enquiry on the Admissions page, use the website enquiry assistant, call the school office at +91 9848228013 or +91 7842383082, email info@universalcentralschool.in, or visit either the Mettugadda or Sri Rama Krishna Colony campus during regular operational hours.",
   },
 ];
 
@@ -123,7 +197,7 @@ export const STUDENT_LIFE_FAQS: FAQItem[] = [
   {
     question: "How does Universal Central School support campus safety?",
     answer:
-      "Both the Mettugadda and Sri Ramakrishna Colony campuses provide well-ventilated classrooms, round-the-clock CCTV surveillance, clean drinking water, and caring faculty supervision.",
+      "Both the Mettugadda and Sri Rama Krishna Colony campuses provide well-ventilated classrooms, round-the-clock CCTV surveillance, clean drinking water, and caring faculty supervision.",
   },
   {
     question: "Do students participate in local cultural festivals in Mahabubnagar?",
@@ -146,7 +220,7 @@ export const ADMISSIONS_FAQS: FAQItem[] = [
   {
     question: "Which branches can families choose from in Mahabubnagar?",
     answer:
-      "Families may enquire for either the Mettugadda Branch or the Sri Ramakrishna Colony (Yenugonda) Branch in Mahabubnagar, Telangana.",
+      "Families may enquire for either the Mettugadda Branch or the Sri Rama Krishna Colony (Yenugonda) Branch in Mahabubnagar, Telangana.",
   },
   {
     question: "What are the steps in the UCS admissions process?",
@@ -164,7 +238,7 @@ export const CONTACT_FAQS: FAQItem[] = [
   {
     question: "Where are Universal Central School's two branches in Mahabubnagar?",
     answer:
-      "Branch 1 is located at Mettugadda, Mahabubnagar, Telangana, and Branch 2 is located at Sri Ramakrishna Colony, Yenugonda, Mahabubnagar, Telangana.",
+      "Branch 1 is located at Mettugadda, Mahabubnagar, Telangana, and Branch 2 is located at Sri Rama Krishna Colony, Yenugonda, Mahabubnagar, Telangana.",
   },
   {
     question: "What are the official phone numbers and email for UCS?",
@@ -172,7 +246,7 @@ export const CONTACT_FAQS: FAQItem[] = [
       "Parents can call +91 9848228013 or +91 7842383082, or write to info@universalcentralschool.in for admissions and general school enquiries.",
   },
   {
-    question: "Can parents visit the Mettugadda or Sri Ramakrishna Colony campus in person?",
+    question: "Can parents visit the Mettugadda or Sri Rama Krishna Colony campus in person?",
     answer:
       "Yes. Parents and guardians wishing to tour the campus during regular operational hours can check in at the main gate reception of either branch or schedule a visit using the Contact page form.",
   },
@@ -226,7 +300,7 @@ export function buildPageMetadata({
       "School admissions in Mahabubnagar",
       "Mettugadda school Mahabubnagar",
       "Yenugonda school Mahabubnagar",
-      "Sri Ramakrishna Colony Mahabubnagar school",
+      "Sri Rama Krishna Colony Mahabubnagar school",
       "Mahabubnagar Telangana school",
       ...keywords,
     ],
@@ -290,7 +364,7 @@ export function buildOrganizationJsonLd() {
         ],
         foundingDate: "1994",
         description:
-          "Universal Central School (UCS) is an established English Medium school in Mahabubnagar, Telangana, founded in 1994, guiding over 1,800 learners from Nursery to Grade VII across its Mettugadda and Sri Ramakrishna Colony campuses.",
+          "Universal Central School (UCS) is an established English Medium school in Mahabubnagar, Telangana, founded in 1994, guiding over 1,800 learners from Nursery to Grade VII across its Mettugadda and Sri Rama Krishna Colony campuses.",
         email: SCHOOL_EMAIL,
         telephone: [...SCHOOL_TELEPHONES_E164],
         sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
@@ -311,7 +385,7 @@ export function buildOrganizationJsonLd() {
           },
           { "@type": "Place", name: "Mettugadda, Mahabubnagar" },
           { "@type": "Place", name: "Yenugonda, Mahabubnagar" },
-          { "@type": "Place", name: "Sri Ramakrishna Colony, Mahabubnagar" },
+          { "@type": "Place", name: "Sri Rama Krishna Colony, Mahabubnagar" },
           { "@type": "State", name: "Telangana" },
         ],
         location: [
@@ -330,10 +404,10 @@ export function buildOrganizationJsonLd() {
           },
           {
             "@type": "Place",
-            name: "Universal Central School — Sri Ramakrishna Colony Branch",
+            name: "Universal Central School — Sri Rama Krishna Colony Branch",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Sri Ramakrishna Colony, Yenugonda",
+              streetAddress: "Sri Rama Krishna Colony, Yenugonda",
               addressLocality: "Mahabubnagar",
               addressRegion: "Telangana",
               addressCountry: "IN",
@@ -347,7 +421,7 @@ export function buildOrganizationJsonLd() {
             "@type": "School",
             "@id": `${SITE_URL}/#branch-mettugadda`,
             name: "Universal Central School — Mettugadda Branch",
-            url: `${SITE_URL}/contact`,
+            url: `${SITE_URL}/branches/mettugadda`,
             telephone: "+91-9848228013",
             address: {
               "@type": "PostalAddress",
@@ -362,12 +436,12 @@ export function buildOrganizationJsonLd() {
           {
             "@type": "School",
             "@id": `${SITE_URL}/#branch-srk-colony`,
-            name: "Universal Central School — Sri Ramakrishna Colony Branch",
-            url: `${SITE_URL}/contact`,
+            name: "Universal Central School — Sri Rama Krishna Colony Branch",
+            url: `${SITE_URL}/branches/sri-rama-krishna-colony`,
             telephone: "+91-7842383082",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Sri Ramakrishna Colony, Yenugonda",
+              streetAddress: "Sri Rama Krishna Colony, Yenugonda",
               addressLocality: "Mahabubnagar",
               addressRegion: "Telangana",
               addressCountry: "IN",

@@ -27,7 +27,7 @@ const GRADES = [
 
 const BRANCHES = [
   "Mettugadda Branch",
-  "Sri Ramakrishna Colony (Yenugonda)",
+  "Sri Rama Krishna Colony (Yenugonda)",
 ];
 
 export default function ChatAssistant() {
@@ -117,7 +117,7 @@ export default function ChatAssistant() {
             },
             {
               title: "Two Mahabubnagar Campuses",
-              desc: "1. Mettugadda Branch\n2. Sri Ramakrishna Colony Branch (Yenugonda).",
+              desc: "1. Mettugadda Branch\n2. Sri Rama Krishna Colony Branch (Yenugonda).",
             },
             {
               title: "Foundational Focus",
