@@ -9,7 +9,7 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Student Achievements & Honours | Mahabubnagar",
+  title: "Student Achievements | UCS, CBSE School in Mahabubnagar",
   description:
     "Student achievements at Universal Central School, Mahabubnagar: SKK Olympiad State 1st Prize, Abacus champions, Ramanujan Maths Talent Test and more.",
   path: "/achievements",

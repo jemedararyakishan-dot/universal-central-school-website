@@ -5,6 +5,30 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Old (pre-2026) website URLs that Google still has indexed → closest new page (301)
+  async redirects() {
+    const map: [string, string][] = [
+      ["/admission", "/admissions"],
+      ["/about-us", "/about"],
+      ["/vision-mission", "/about"],
+      ["/contact-us", "/contact"],
+      ["/photos", "/gallery"],
+      ["/videos", "/gallery"],
+      ["/events", "/student-life"],
+      ["/highlights", "/student-life"],
+      ["/calendar", "/academics"],
+      ["/schedule", "/academics"],
+    ];
+    return [
+      ...map.map(([source, destination]) => ({ source, destination, permanent: true })),
+      {
+        source:
+          "/:slug(abacus-wizards.*|multi-talent-marvels.*|champions-of-knowledge.*|math-mind-on-the-move.*|quiz-masters-in-action.*)",
+        destination: "/achievements",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

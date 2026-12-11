@@ -121,12 +121,17 @@ export const HOME_FAQS: FAQItem[] = [
   {
     question: "What is Universal Central School (UCS)?",
     answer:
-      "Universal Central School (UCS) is an established English Medium school in Mahabubnagar, Telangana, founded in 1994. It serves over 1,800 students from Nursery to Grade VII, combining strong academic foundations with karate, classical dance, sports, and cultural activities.",
+      "Universal Central School (UCS) is an established CBSE, English Medium school in Mahabubnagar, Telangana, founded in 1994. It serves over 1,800 students from Nursery to Class 7, combining strong academic foundations with karate, classical dance, sports, and cultural activities.",
   },
   {
-    question: "Where is Universal Central School located in Mahabubnagar?",
+    question: "Is Universal Central School a CBSE school?",
     answer:
-      "Universal Central School operates two campuses in Mahabubnagar, Telangana: the Mettugadda Branch and the Sri Rama Krishna Colony Branch in Yenugonda.",
+      "Yes. Universal Central School is a CBSE school in Mahabubnagar, Telangana, teaching in English medium with Hindi and Telugu from Nursery to Class 7.",
+  },
+  {
+    question: "Where are the UCS branches?",
+    answer:
+      "Universal Central School has two branches in Mahabubnagar, Telangana: the Mettugadda Branch (H.No. 8-3-45, Opp: Venkateshwara Colony, Bus Stop, Teachers Colony Road, Mettugadda, Mahabubnagar 509001; phone +91 98482 28013) and the Sri Rama Krishna Colony Branch in Yenugonda (Sri Rama Krishna Colony, Yenugonda, Mahabubnagar 509001; phone +91 78423 83082). Each branch has its own page on this website: /branches/mettugadda and /branches/sri-rama-krishna-colony.",
   },
   {
     question: "When was Universal Central School established?",
@@ -134,9 +139,24 @@ export const HOME_FAQS: FAQItem[] = [
       "Universal Central School was established in 1994 and has more than 30 years of educational continuity serving families across Mahabubnagar.",
   },
   {
-    question: "Which classes and medium of instruction does UCS offer?",
+    question: "Which classes does UCS offer?",
     answer:
-      "UCS offers English Medium education from Pre-Primary (Nursery, LKG, UKG) through Primary (Classes 1 to 5) and Upper Primary (Classes 6 and 7), alongside Hindi and Telugu language foundations.",
+      "UCS offers Nursery, LKG, UKG and Classes 1 to 7: Pre-Primary (Nursery, LKG, UKG), Primary (Classes 1 to 5) and Upper Primary (Classes 6 and 7). Teaching is in English medium, with Hindi and Telugu.",
+  },
+  {
+    question: "Does UCS provide school transport?",
+    answer:
+      "Yes. Universal Central School provides school transport across Mahabubnagar. Please call the school office for routes and pick-up points.",
+  },
+  {
+    question: "What are the school timings?",
+    answer:
+      "The school office and visiting hours at both branches are Monday to Saturday, 8:00 AM to 6:00 PM, and Sunday, 9:30 AM to 5:30 PM. Please call ahead for class timings or to plan a campus visit.",
+  },
+  {
+    question: "Who runs Universal Central School?",
+    answer:
+      "Universal Central School is run by the Jamedar Educational Society as a private unaided school. The principal is Jamedar Pavan Kumar.",
   },
   {
     question: "What facilities and safety measures does UCS provide on campus?",
@@ -164,7 +184,7 @@ export const ACADEMICS_FAQS: FAQItem[] = [
   {
     question: "What is the medium of instruction at Universal Central School?",
     answer:
-      "Universal Central School follows an English Medium curriculum from Nursery to Grade VII, focusing on reading fluency, phonetics, grammar, conceptual numeracy, and articulate communication.",
+      "Universal Central School is a CBSE school that teaches in English Medium from Nursery to Class 7, with Hindi and Telugu as languages, focusing on reading fluency, phonetics, grammar, conceptual numeracy, and articulate communication.",
   },
   {
     question: "How are the academic wings structured from Nursery to Grade VII?",
@@ -285,7 +305,8 @@ export function buildPageMetadata({
   const canonicalUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
 
   return {
-    title,
+    // Titles are written in full per page (brand included), so skip the layout template.
+    title: { absolute: title },
     description,
     keywords: [
       "Universal Central School",
@@ -293,11 +314,17 @@ export function buildPageMetadata({
       "UCS Mahabubnagar",
       "Schools in Mahabubnagar",
       "Top schools in Mahabubnagar",
+      "CBSE school in Mahabubnagar",
+      "Best school in Mahabubnagar",
       "English medium school in Mahabubnagar",
       "Primary school in Mahabubnagar",
       "Pre primary school in Mahabubnagar",
       "Upper primary school Mahabubnagar",
       "School admissions in Mahabubnagar",
+      "Nursery admission in Mahabubnagar",
+      "LKG UKG admission Mahabubnagar",
+      "School with transport in Mahabubnagar",
+      "CBSE primary school Nursery to Class 7",
       "Mettugadda school Mahabubnagar",
       "Yenugonda school Mahabubnagar",
       "Sri Rama Krishna Colony Mahabubnagar school",
@@ -364,7 +391,17 @@ export function buildOrganizationJsonLd() {
         ],
         foundingDate: "1994",
         description:
-          "Universal Central School (UCS) is an established English Medium school in Mahabubnagar, Telangana, founded in 1994, guiding over 1,800 learners from Nursery to Grade VII across its Mettugadda and Sri Rama Krishna Colony campuses.",
+          "Universal Central School (UCS) is a CBSE, English Medium school in Mahabubnagar, Telangana, founded in 1994 and run by the Jamedar Educational Society (private unaided). It guides over 1,800 learners from Nursery, LKG and UKG to Class 7 across its Mettugadda and Sri Rama Krishna Colony (Yenugonda) campuses, with school transport across Mahabubnagar.",
+        parentOrganization: {
+          "@type": "Organization",
+          name: "Jamedar Educational Society",
+        },
+        employee: {
+          "@type": "Person",
+          name: "Jamedar Pavan Kumar",
+          jobTitle: "Principal",
+          worksFor: { "@id": `${SITE_URL}/#school` },
+        },
         email: SCHOOL_EMAIL,
         telephone: [...SCHOOL_TELEPHONES_E164],
         sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
@@ -485,6 +522,7 @@ export function buildOrganizationJsonLd() {
           },
           { "@type": "LocationFeatureSpecification", name: "CCTV Surveillance", value: true },
           { "@type": "LocationFeatureSpecification", name: "Clean Drinking Water", value: true },
+          { "@type": "LocationFeatureSpecification", name: "School Transport", value: true },
           {
             "@type": "LocationFeatureSpecification",
             name: "Well-Ventilated Classrooms",
@@ -510,6 +548,7 @@ export function buildOrganizationJsonLd() {
           },
         ],
         knowsAbout: [
+          "CBSE Curriculum",
           "Pre-Primary Education (Nursery, LKG, UKG)",
           "Primary Education (Classes 1 to 5)",
           "Upper Primary Education (Classes 6 and 7)",
@@ -527,7 +566,7 @@ export function buildOrganizationJsonLd() {
         name: SCHOOL_NAME,
         alternateName: "UCS Mahabubnagar",
         description:
-          "Official website of Universal Central School (UCS), Mahabubnagar, Telangana — Nursery to Grade VII English Medium education since 1994.",
+          "Official website of Universal Central School (UCS), Mahabubnagar, Telangana — CBSE, English Medium education from Nursery to Class 7 since 1994.",
         inLanguage: "en-IN",
         publisher: {
           "@id": `${SITE_URL}/#school`,

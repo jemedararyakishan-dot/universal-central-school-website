@@ -18,14 +18,16 @@ import {
  * - Confirm official school board/recognition details, exact street/door numbers, PIN codes, and school hours.
  */
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Us | Heritage Since 1994 in Mahabubnagar",
+  title: "About UCS | CBSE School in Mahabubnagar Since 1994",
   description:
-    "Discover the history, ethos, and vision of Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ learners from Nursery to Grade VII since 1994.",
+    "History and vision of Universal Central School, a CBSE school in Mahabubnagar since 1994, run by Jamedar Educational Society. Nursery to Class 7.",
   path: "/about",
   keywords: [
     "Universal Central School history",
     "Schools in Mahabubnagar since 1994",
     "Principal message Universal Central School",
+    "Jamedar Educational Society Mahabubnagar",
+    "CBSE school in Mahabubnagar",
   ],
 });
 
@@ -88,6 +90,9 @@ export default function AboutPage() {
             </div>
 
             <h1 className="text-4xl xs:text-5xl sm:text-6xl lg:text-[5.5rem] font-semibold leading-[1] sm:leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
+              <span className="mb-4 block text-base sm:text-lg md:text-xl font-semibold tracking-normal leading-snug text-[var(--ucs-text-secondary)]">
+                CBSE School in Mahabubnagar since 1994
+              </span>
               More than a school.
               <br />
               <span className="bg-gradient-to-r from-[var(--ucs-heading-gradient-from)] via-[var(--ucs-heading-gradient-via)] to-[var(--ucs-heading-gradient-to)] bg-clip-text text-transparent">
@@ -99,7 +104,9 @@ export default function AboutPage() {
               Universal Central School was founded in 1994 with a clear and
               steadfast purpose: to give every child a strong foundation in their
               formative years. For over three decades in Mahabubnagar, we have
-              nurtured young learners with clarity, care, and character.
+              nurtured young learners with clarity, care, and character. The
+              school is run by the Jamedar Educational Society and led by
+              Principal Jamedar Pavan Kumar.
             </p>
 
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">

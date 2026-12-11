@@ -7,13 +7,14 @@ const description =
   "Universal Central School Mettugadda, Mahabubnagar: CBSE, English medium, Nursery to Class 7 since 1994. Address, timings, map and phone +91 98482 28013.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Mettugadda Branch | CBSE School in Mahabubnagar",
+  title: "UCS Mettugadda | CBSE School near Mettugadda, Mahabubnagar",
   description,
   path: branch.pagePath,
   keywords: [
     "Universal Central School Mettugadda",
     "CBSE school Mettugadda Mahabubnagar",
     "school near Teachers Colony Road Mahabubnagar",
+    "School near Mettugadda",
   ],
 });
 

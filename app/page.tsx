@@ -15,14 +15,15 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    "Universal Central School (UCS) | English Medium School in Mahabubnagar",
+  title: "CBSE School in Mahabubnagar | Universal Central School",
   description:
-    "Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ students from Nursery to Grade VII in English Medium since 1994 at Mettugadda and Sri Rama Krishna Colony.",
+    "Universal Central School, Mahabubnagar: CBSE, English medium, Nursery to Class 7 since 1994. Campuses at Mettugadda and Yenugonda, with school transport.",
   path: "/",
   keywords: [
     "Universal Central School Telangana",
     "Best English medium primary school Mahabubnagar",
+    "CBSE school in Mahabubnagar",
+    "Primary school in Mahabubnagar",
     "Mettugadda school Mahabubnagar",
     "Yenugonda Sri Rama Krishna Colony school",
     "Nursery to Grade 7 Mahabubnagar",
@@ -85,7 +86,7 @@ export default function Home() {
 
             <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[7rem] font-semibold leading-[0.95] sm:leading-[0.9] tracking-[-0.06em] text-[var(--ucs-text-primary)]">
               <span className="mb-4 block text-base sm:text-lg md:text-xl font-semibold tracking-normal leading-snug text-[var(--ucs-text-secondary)]">
-                English Medium School in Mahabubnagar
+                CBSE &amp; English Medium School in Mahabubnagar
               </span>
               Where
               <br />
@@ -97,9 +98,10 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-lg text-sm sm:text-base md:text-lg leading-6 sm:leading-7 text-[var(--ucs-text-secondary)]">
-              Serving families in Mahabubnagar, Telangana since 1994 — a place
-              where curiosity becomes confidence, classrooms become experiences,
-              and every child from Nursery to Grade VII begins building their future.
+              A CBSE primary school from Nursery to Class 7, serving families in
+              Mahabubnagar, Telangana since 1994 — a place where curiosity becomes
+              confidence, classrooms become experiences, and every child begins
+              building their future.
             </p>
 
             <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
@@ -454,7 +456,8 @@ export default function Home() {
             <p className="max-w-md text-xs sm:text-sm leading-5 sm:leading-6 text-[var(--ucs-text-secondary)]">
               Dance. Karate. Sports. Cultural activities. Projects.
               Experiences that allow students to discover interests and build
-              confidence beyond academics.
+              confidence beyond academics — for families looking for the best
+              school in Mahabubnagar for an all-round start.
             </p>
 
           </div>

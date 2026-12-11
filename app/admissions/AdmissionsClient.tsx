@@ -124,6 +124,9 @@ export default function AdmissionsPage() {
             </div>
 
             <h1 className="text-4xl xs:text-5xl sm:text-6xl lg:text-[5.5rem] font-semibold leading-[1] sm:leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
+              <span className="mb-4 block text-base sm:text-lg md:text-xl font-semibold tracking-normal leading-snug text-[var(--ucs-text-secondary)]">
+                Nursery, LKG, UKG &amp; Class 1–7 Admission in Mahabubnagar
+              </span>
               Give your child
               <br />
               <span className="bg-gradient-to-r from-[var(--ucs-heading-gradient-from)] via-[var(--ucs-heading-gradient-via)] to-[var(--ucs-heading-gradient-to)] bg-clip-text text-transparent">
@@ -132,7 +135,7 @@ export default function AdmissionsPage() {
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-2xl text-sm sm:text-base md:text-lg leading-6 sm:leading-8 text-[var(--ucs-text-secondary)]">
-              Choosing the right school for early childhood is a foundational decision. At Universal Central School, we welcome families into a warm, disciplined, and supportive environment dedicated to your child’s holistic growth.
+              Choosing the right school for early childhood is a foundational decision, and many families looking for the best school in Mahabubnagar start with the early years. At Universal Central School, a CBSE, English medium school, we welcome families into a warm, disciplined, and supportive environment dedicated to your child’s holistic growth.
             </p>
 
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">

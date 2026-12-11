@@ -16,14 +16,16 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Academics & Curriculum | Nursery to Grade VII in Mahabubnagar",
+  title: "CBSE Primary School, Nursery to Class 7 | UCS Academics",
   description:
-    "Explore the English Medium academic curriculum at Universal Central School, Mahabubnagar — Pre-Primary (Nursery, LKG, UKG), Primary (Classes 1–5), and Upper Primary (Classes 6–7).",
+    "CBSE, English medium curriculum at Universal Central School, Mahabubnagar: Pre-Primary (Nursery, LKG, UKG), Primary (Classes 1–5), Upper Primary (6–7).",
   path: "/academics",
   keywords: [
     "English medium curriculum Mahabubnagar",
     "Nursery LKG UKG school Mahabubnagar",
     "Primary and upper primary education Mahabubnagar",
+    "CBSE primary school Nursery to Class 7",
+    "Primary school in Mahabubnagar",
   ],
   image: {
     url: "/classroom.jpeg",
@@ -192,6 +194,9 @@ export default function AcademicsPage() {
             </div>
 
             <h1 className="text-4xl xs:text-5xl sm:text-6xl lg:text-[5.5rem] font-semibold leading-[1] sm:leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
+              <span className="mb-4 block text-base sm:text-lg md:text-xl font-semibold tracking-normal leading-snug text-[var(--ucs-text-secondary)]">
+                CBSE Primary School · Nursery to Class 7
+              </span>
               Learning built on
               <br />
               <span className="bg-gradient-to-r from-[var(--ucs-heading-gradient-from)] via-[var(--ucs-heading-gradient-via)] to-[var(--ucs-heading-gradient-to)] bg-clip-text text-transparent">
@@ -200,7 +205,7 @@ export default function AcademicsPage() {
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-2xl text-sm sm:text-base md:text-lg leading-6 sm:leading-8 text-[var(--ucs-text-secondary)]">
-              At Universal Central School, learning is not confined to rote memorization. We provide a structured English Medium framework from Nursery to Grade VII that equips students with deep conceptual clarity, analytical courage, and articulate expression.
+              At Universal Central School, learning is not confined to rote memorization. As a CBSE primary school in Mahabubnagar, we provide a structured English Medium framework from Nursery to Class 7 that equips students with deep conceptual clarity, analytical courage, and articulate expression.
             </p>
 
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">

@@ -8,9 +8,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "School Photo Gallery | Campus, Labs & Events in Mahabubnagar",
+  title: "Photo Gallery | Universal Central School, Mahabubnagar",
   description:
-    "Explore authentic photographs of Universal Central School in Mahabubnagar — classrooms, science laboratory, computer lab, morning assembly, student activities, and achievements.",
+    "Photos of Universal Central School, a CBSE school in Mahabubnagar: classrooms, science and computer labs, assembly, activities and achievements.",
   path: "/gallery",
   keywords: [
     "Universal Central School photos",

@@ -34,11 +34,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SCHOOL_NAME} | English Medium School in Mahabubnagar (Est. 1994)`,
+    default: `CBSE School in Mahabubnagar | ${SCHOOL_NAME}`,
     template: `%s | ${SCHOOL_NAME}`,
   },
   description:
-    "Universal Central School (UCS) in Mahabubnagar, Telangana. Guiding 1,800+ young learners from Nursery to Grade VII in English Medium since 1994 across Mettugadda and Sri Rama Krishna Colony.",
+    "Universal Central School, Mahabubnagar: CBSE, English medium, Nursery to Class 7 since 1994. Campuses at Mettugadda and Yenugonda, with school transport.",
   applicationName: SCHOOL_NAME,
   category: "education",
   alternates: {
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: `${SCHOOL_NAME} | English Medium School in Mahabubnagar`,
+    title: `CBSE School in Mahabubnagar | ${SCHOOL_NAME}`,
     description:
-      "Guiding young learners from Nursery to Grade VII in Mahabubnagar, Telangana since 1994.",
+      "CBSE, English medium school in Mahabubnagar, Telangana — Nursery to Class 7 since 1994.",
     url: SITE_URL,
     siteName: SCHOOL_NAME,
     locale: "en_IN",
@@ -83,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SCHOOL_NAME} | English Medium School in Mahabubnagar`,
+    title: `CBSE School in Mahabubnagar | ${SCHOOL_NAME}`,
     description:
-      "Guiding young learners from Nursery to Grade VII in Mahabubnagar, Telangana since 1994.",
+      "CBSE, English medium school in Mahabubnagar, Telangana — Nursery to Class 7 since 1994.",
     images: ["/school-og.jpg"],
   },
   ...(googleVerificationToken

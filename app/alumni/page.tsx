@@ -13,9 +13,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Alumni & Legacy | Donuru Ananya Reddy, IAS",
+  title: "Alumni | Donuru Ananya Reddy, IAS | UCS Mahabubnagar",
   description:
-    "Alumni spotlight featuring Universal Central School alumna Donuru Ananya Reddy, IAS interacting with young learners inside the classroom in Mahabubnagar, Telangana.",
+    "Universal Central School alumna Donuru Ananya Reddy, IAS returns to UCS classrooms in Mahabubnagar, Telangana, to interact with young learners.",
   path: "/alumni",
   keywords: [
     "Donuru Ananya Reddy IAS Universal Central School",
@@ -83,6 +83,9 @@ export default function AlumniPage() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] font-semibold leading-[1] sm:leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
+              <span className="mb-4 block text-base sm:text-lg md:text-xl font-semibold tracking-normal leading-snug text-[var(--ucs-text-secondary)]">
+                UCS Mahabubnagar Alumni
+              </span>
               Foundations that
               <br />
               <span className="bg-gradient-to-r from-[var(--ucs-heading-gradient-from)] via-[var(--ucs-heading-gradient-via)] to-[var(--ucs-heading-gradient-to)] bg-clip-text text-transparent">

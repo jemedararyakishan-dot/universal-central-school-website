@@ -92,6 +92,9 @@ export default function ContactPage() {
             </div>
 
             <h1 className="text-4xl xs:text-5xl sm:text-6xl lg:text-[5.5rem] font-semibold leading-[1] sm:leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
+              <span className="mb-4 block text-base sm:text-lg md:text-xl font-semibold tracking-normal leading-snug text-[var(--ucs-text-secondary)]">
+                School near Mettugadda &amp; Yenugonda, Mahabubnagar
+              </span>
               Get in touch
               <br />
               <span className="bg-gradient-to-r from-[var(--ucs-heading-gradient-from)] via-[var(--ucs-heading-gradient-via)] to-[var(--ucs-heading-gradient-to)] bg-clip-text text-transparent">
@@ -100,7 +103,7 @@ export default function ContactPage() {
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-2xl text-sm sm:text-base md:text-lg leading-6 sm:leading-8 text-[var(--ucs-text-secondary)]">
-              Whether you are seeking admissions information, wishing to schedule a campus tour, or have queries for our administrative team, we welcome your communication.
+              Whether you are seeking admissions information, wishing to schedule a campus tour, or have queries for our administrative team, we welcome your communication. The office is open Monday to Saturday, 8:00 AM to 6:00 PM, and Sunday, 9:30 AM to 5:30 PM.
             </p>
 
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">

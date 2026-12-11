@@ -18,6 +18,8 @@ interface BranchPageProps {
   branch: Branch;
   /** Short place name used in headings, e.g. "Mettugadda". */
   placeName: string;
+  /** Fuller name for the H1 and page name, e.g. "Sri Rama Krishna Colony, Yenugonda". Defaults to placeName. */
+  headingName?: string;
   /** Page meta description (reused for WebPage JSON-LD). */
   description: string;
 }
@@ -31,10 +33,11 @@ const FACILITIES = [
   "School transport across Mahabubnagar",
 ] as const;
 
-export default function BranchPage({ branch, placeName, description }: BranchPageProps) {
+export default function BranchPage({ branch, placeName, headingName, description }: BranchPageProps) {
+  const heading = headingName ?? placeName;
   const telHref = `tel:${branch.telephone.replace(/-/g, "")}`;
   const otherBranch = BRANCHES.find((b) => b.id !== branch.id)!;
-  const pageTitle = `Universal Central School ${placeName} — CBSE School in Mahabubnagar`;
+  const pageTitle = `Universal Central School ${heading} — CBSE School in Mahabubnagar`;
 
   return (
     <div className="overflow-hidden bg-[var(--ucs-bg-page)] text-[var(--ucs-text-primary)] transition-colors duration-300">
@@ -80,16 +83,18 @@ export default function BranchPage({ branch, placeName, description }: BranchPag
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.1] tracking-[-0.04em] text-[var(--ucs-text-primary)]">
-                Universal Central School {placeName}{" "}
+                Universal Central School {heading}{" "}
                 <span className="block mt-2 bg-gradient-to-r from-[var(--ucs-heading-gradient-from)] via-[var(--ucs-heading-gradient-via)] to-[var(--ucs-heading-gradient-to)] bg-clip-text text-transparent">
                   — CBSE School in Mahabubnagar
                 </span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-sm sm:text-base md:text-lg leading-6 sm:leading-8 text-[var(--ucs-text-secondary)]">
-                The {placeName} campus of Universal Central School offers CBSE
-                education from Nursery to Class 7 in English medium, with Hindi
-                and Telugu. Serving families in Mahabubnagar since 1994.
+                Looking for a school near {placeName}? The {heading} campus of
+                Universal Central School offers CBSE education from Nursery to
+                Class 7 in English medium, with Hindi and Telugu, and school
+                transport across Mahabubnagar. Serving families in Mahabubnagar
+                since 1994.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

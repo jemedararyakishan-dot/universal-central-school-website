@@ -16,14 +16,15 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Student Life, Facilities & Activities in Mahabubnagar",
+  title: "Student Life, Facilities & Transport | UCS Mahabubnagar",
   description:
-    "Explore student life, library, computer lab, science lab, karate, classical dance, sports, and safe CCTV-monitored campuses at Universal Central School, Mahabubnagar.",
+    "Library, computer and science labs, karate, dance, sports, CCTV and school transport across Mahabubnagar at Universal Central School.",
   path: "/student-life",
   keywords: [
     "Universal Central School facilities Mahabubnagar",
     "School science lab and computer lab Mahabubnagar",
     "Karate and classical dance school Mahabubnagar",
+    "School with transport in Mahabubnagar",
   ],
   image: {
     url: "/activity.jpeg",
@@ -164,6 +165,9 @@ export default function StudentLifePage() {
             </div>
 
             <h1 className="text-4xl xs:text-5xl sm:text-6xl lg:text-[5.5rem] font-semibold leading-[1] sm:leading-[0.95] tracking-[-0.05em] text-[var(--ucs-text-primary)]">
+              <span className="mb-4 block text-base sm:text-lg md:text-xl font-semibold tracking-normal leading-snug text-[var(--ucs-text-secondary)]">
+                Facilities, Activities &amp; School Transport in Mahabubnagar
+              </span>
               More ways
               <br />
               <span className="bg-gradient-to-r from-[var(--ucs-heading-gradient-from)] via-[var(--ucs-heading-gradient-via)] to-[var(--ucs-heading-gradient-to)] bg-clip-text text-transparent">
@@ -172,7 +176,7 @@ export default function StudentLifePage() {
             </h1>
 
             <p className="mt-6 sm:mt-8 max-w-2xl text-sm sm:text-base md:text-lg leading-6 sm:leading-8 text-[var(--ucs-text-secondary)]">
-              A child’s formative education is shaped just as much by movement, expression, and camaraderie as it is by books. Through karate, dance, sports, cultural festivals, and welcoming campus facilities, life at UCS is vibrant and well-rounded.
+              A child’s formative education is shaped just as much by movement, expression, and camaraderie as it is by books. Through karate, dance, sports, cultural festivals, and welcoming campus facilities, life at UCS is vibrant and well-rounded — and as a school with transport in Mahabubnagar, getting here is easy too.
             </p>
 
             <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">

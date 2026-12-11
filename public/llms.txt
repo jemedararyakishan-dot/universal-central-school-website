@@ -1,19 +1,24 @@
 # Universal Central School (UCS)
 
-> Universal Central School (UCS) is an English Medium school in Mahabubnagar, Telangana, India, established in 1994. Serving over 1,800 students from Nursery to Grade VII across two Mahabubnagar campuses, UCS pairs structured foundational academics with karate, classical dance, sports, and cultural programmes.
+> Universal Central School (UCS) is a CBSE, English Medium school in Mahabubnagar, Telangana, India, established in 1994. Serving over 1,800 students from Nursery to Class 7 across two Mahabubnagar campuses, with school transport across Mahabubnagar, UCS pairs structured foundational academics with karate, classical dance, sports, and cultural programmes.
 
 - Official Website: https://universalcentralschool.in
 - Complete Plain-Text Reference: https://universalcentralschool.in/llms-full.txt
 - Location: Mahabubnagar, Telangana, India
 - Established: 1994 (30+ years of educational continuity)
 - Grades Offered: Nursery, LKG, UKG, and Classes 1 to 7 (Nursery to Grade VII)
+- Board: CBSE
 - Medium of Instruction: English Medium (with Hindi and Telugu language study)
+- Management: Jamedar Educational Society (private unaided)
+- Principal: Jamedar Pavan Kumar
+- School Transport: Yes, across Mahabubnagar
+- Office & Visiting Hours (both branches): Monday–Saturday 8:00 AM–6:00 PM; Sunday 9:30 AM–5:30 PM
 - Student Community: 1,800+ learners
 
 ## Campuses in Mahabubnagar
 
-1. **Mettugadda Branch**: Universal Central School, Mettugadda, Mahabubnagar, Telangana, India.
-2. **Sri Rama Krishna Colony Branch**: Universal Central School, Sri Rama Krishna Colony, Yenugonda, Mahabubnagar, Telangana, India.
+1. **Mettugadda Branch**: H.No. 8-3-45, Opp: Venkateshwara Colony, Bus Stop, Teachers Colony Road, Mettugadda, Mahabubnagar, Telangana 509001. Phone +91 98482 28013. Page: https://universalcentralschool.in/branches/mettugadda
+2. **Sri Rama Krishna Colony (Yenugonda) Branch**: Sri Rama Krishna Colony, Yenugonda, Mahabubnagar, Telangana 509001. Phone +91 78423 83082. Page: https://universalcentralschool.in/branches/sri-rama-krishna-colony
 
 ## Contact Details
 
@@ -32,8 +37,10 @@
 - [Alumni & Legacy](https://universalcentralschool.in/alumni): Spotlight on UCS alumna Donuru Ananya Reddy, IAS visiting classrooms to interact with students and review notebooks.
 - [Gallery](https://universalcentralschool.in/gallery): Categorized photo archive of campus spaces, classrooms, science and computer labs, assemblies, and student achievements.
 - [Admissions](https://universalcentralschool.in/admissions): Four-step admissions process (Initial Enquiry, Campus Interaction, Document Verification, Admission Confirmation), grade offerings, admissions FAQs, and online enquiry form.
+- [Mettugadda Branch](https://universalcentralschool.in/branches/mettugadda): Address, phone, hours, map and facilities of the Mettugadda campus.
+- [Sri Rama Krishna Colony (Yenugonda) Branch](https://universalcentralschool.in/branches/sri-rama-krishna-colony): Address, phone, hours, map and facilities of the Yenugonda campus.
 - [Contact Us](https://universalcentralschool.in/contact): Campus branch details, direct telephone numbers, email address, Google Maps directions links, visiting guidelines, and general contact form.
 
 ## Verification Notes
 
-- Specific street/door numbers, PIN codes, principal personal name/biography, board affiliation details, and fee schedules are confirmed directly by the school administration office upon consultation and are intentionally omitted here where unverified.
+- Fee schedules, affiliation number and the principal's biography are shared directly by the school office on request and are intentionally omitted here.

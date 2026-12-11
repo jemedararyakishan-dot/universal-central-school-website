@@ -10,14 +10,15 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "School Admissions in Mahabubnagar | Nursery to Grade VII",
+  title: "Nursery, LKG & UKG Admission in Mahabubnagar | UCS",
   description:
-    "Admissions open for Nursery, LKG, UKG, and Classes 1 to 7 (English Medium) at Universal Central School, Mahabubnagar — Mettugadda and Sri Rama Krishna Colony campuses.",
+    "Nursery, LKG, UKG and Class 1–7 admission at Universal Central School, a CBSE English medium school in Mahabubnagar. Mettugadda and Yenugonda campuses.",
   path: "/admissions",
   keywords: [
     "Universal Central School admissions",
     "School admissions in Mahabubnagar",
-    "Nursery admission Mahabubnagar",
+    "Nursery admission in Mahabubnagar",
+    "LKG UKG admission Mahabubnagar",
     "English medium admission Mahabubnagar",
   ],
 });
