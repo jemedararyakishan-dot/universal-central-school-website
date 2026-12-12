@@ -366,6 +366,51 @@ export default function Home() {
       </section>
 
       {/* =========================================================
+          PRINCIPAL'S MESSAGE TEASER → full message on /about#message
+      ========================================================= */}
+      <section id="principal" className="relative overflow-hidden bg-[#0B1B3D] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-24 text-white">
+        <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-[#D4A853]/15 blur-[110px]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[280px_1fr] md:gap-14">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-[2rem] border border-[#D4A853]/30 shadow-2xl">
+            <Image
+              src="/images/principal-jamedar-pavan-kumar.jpg"
+              alt="Jamedar Pavan Kumar, Founder and Principal of Universal Central School"
+              fill
+              sizes="280px"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#DFB76C]">
+              From the Principal&rsquo;s desk
+            </p>
+            <blockquote className="mt-4 text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug tracking-tight">
+              &ldquo;Education is not merely about producing good marks; it is
+              about building good human beings.&rdquo;
+            </blockquote>
+            <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-white/75">
+              In 1994, he started Universal Central School with rented
+              buildings, small rooms and a big dream. Three decades and
+              generations of students later, that dream has become an
+              educational family.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link
+                href="/about#message"
+                className="inline-flex items-center gap-2 rounded-full bg-[#D4A853] px-6 py-3 text-sm font-semibold text-[#0B1B3D] transition hover:bg-[#DFB76C]"
+              >
+                Read the full message &rarr;
+              </Link>
+              <div>
+                <p className="text-sm font-semibold">Jamedar Pavan Kumar</p>
+                <p className="text-xs uppercase tracking-widest text-[#DFB76C]">Founder &amp; Principal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
           SECTION 02: ACADEMICS
       ========================================================= */}
       <section id="academics" className="relative overflow-hidden bg-[var(--ucs-bg-section-alt)] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 transition-colors duration-300">
