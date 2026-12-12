@@ -63,6 +63,18 @@ export default function Footer() {
                 </svg>
               </a>
 
+              <a
+                href="https://www.facebook.com/profile.php?id=61559897943973"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Universal Central School on Facebook"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition duration-300 hover:border-[#D4A853] hover:bg-[#D4A853] hover:text-[#060E20] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A853]"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5H16.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z" />
+                </svg>
+              </a>
+
               <span className="text-xs text-white/40 pl-2">Mahabubnagar, Telangana</span>
             </div>
           </div>

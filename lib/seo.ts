@@ -11,6 +11,7 @@ export const SCHOOL_TELEPHONES_E164 = ["+91-9848228013", "+91-7842383082"] as co
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/universal_central_school/",
   youtube: "https://www.youtube.com/@universalcentralschoolmbnr",
+  facebook: "https://www.facebook.com/profile.php?id=61559897943973",
   mapsSearch: "https://www.google.com/maps/search/Universal+Central+School+Mahabubnagar",
 } as const;
 
@@ -108,7 +109,7 @@ export function buildBranchSchoolJsonLd(branch: Branch) {
     ],
     areaServed: { "@type": "City", name: "Mahabubnagar" },
     parentOrganization: { "@id": `${SITE_URL}/#school` },
-    sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
+    sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube, SOCIAL_LINKS.facebook],
   };
 }
 
@@ -404,7 +405,7 @@ export function buildOrganizationJsonLd() {
         },
         email: SCHOOL_EMAIL,
         telephone: [...SCHOOL_TELEPHONES_E164],
-        sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
+        sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube, SOCIAL_LINKS.facebook],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Mahabubnagar",
