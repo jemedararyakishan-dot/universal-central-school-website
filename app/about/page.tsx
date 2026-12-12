@@ -14,7 +14,7 @@ import {
 
 /*
  * TODO (School Administration Confirmation Required):
- * - Add Principal's verified full name, photograph, and approved biography (for Person schema).
+ * - Principal name + photo + message added 2026-12 (Jamedar Pavan Kumar, founder-principal).
  * - Confirm official school board/recognition details, exact street/door numbers, PIN codes, and school hours.
  */
 export const metadata: Metadata = buildPageMetadata({
@@ -357,6 +357,7 @@ export default function AboutPage() {
 
       {/* =========================================================
           3. PRINCIPAL'S MESSAGE (SELECTIVE DEEP BLUE CONTRAST SECTION)
+          Written by the founder-principal in Telugu; English translation approved via Arya (2026-12).
       ========================================================= */}
       <section id="message" className="relative overflow-hidden bg-[#0B1B3D] px-4 sm:px-6 md:px-8 py-16 sm:py-20 md:py-28 text-white">
         {/* Subtle background glow */}
@@ -370,54 +371,90 @@ export default function AboutPage() {
                 02 / Leadership & Guidance
               </p>
               <h2 className="mt-2 text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
-                A Note from the Principal
+                A Message from the Principal
               </h2>
+              <p className="mt-2 text-sm sm:text-base text-white/70">
+                My Vision &amp; Journey
+              </p>
             </div>
 
             <div className="inline-flex self-start sm:self-auto items-center gap-2 rounded-full border border-[#D4A853]/40 bg-[#D4A853]/10 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium text-[#DFB76C]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#D4A853]" />
-              <span>Office of the Principal</span>
+              <span>Founder &amp; Principal</span>
             </div>
           </div>
 
-          <div className="mx-auto max-w-5xl">
-            <div className="rounded-[2rem] sm:rounded-[2.5rem] border border-[#D4A853]/25 bg-white/[0.04] p-6 sm:p-10 backdrop-blur-xl lg:p-14">
-              <div className="text-3xl sm:text-4xl text-[#DFB76C] opacity-80">“</div>
-
-              <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg leading-relaxed text-white/85">
-                <p>
-                  At Universal Central School, we believe that education in the
-                  formative years is not merely about syllabus completion — it is
-                  about building the bedrock upon which all future learning
-                  stands.
+          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[320px_1fr] lg:gap-12">
+            <figure className="mx-auto w-full max-w-[320px] lg:sticky lg:top-28 lg:self-start">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[#D4A853]/30 shadow-2xl">
+                <Image
+                  src="/images/principal-jamedar-pavan-kumar.jpg"
+                  alt="Jamedar Pavan Kumar, Founder and Principal of Universal Central School, Mahabubnagar"
+                  fill
+                  sizes="(max-width: 1024px) 320px, 320px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-4 text-center">
+                <p className="text-base font-semibold text-white">Jamedar Pavan Kumar</p>
+                <p className="text-xs uppercase tracking-widest text-[#DFB76C]">
+                  Founder &amp; Principal
                 </p>
+              </figcaption>
+            </figure>
 
+            <div className="rounded-[2rem] sm:rounded-[2.5rem] border border-[#D4A853]/25 bg-white/[0.04] p-6 sm:p-10 backdrop-blur-xl lg:p-12">
+              <div className="text-3xl sm:text-4xl text-[#DFB76C] opacity-80">&ldquo;</div>
+
+              <div className="space-y-4 sm:space-y-5 text-sm sm:text-base md:text-lg leading-relaxed text-white/85">
                 <p>
-                  From Nursery through Grade VII, children are naturally curious,
-                  observant, and eager to discover the world. Our role as
-                  educators and mentors is to channel that natural energy into
-                  thoughtful inquiry, disciplined habits, and clear fundamentals.
-                  When children are encouraged to ask questions and take pride in
-                  their daily efforts, confidence becomes second nature.
+                  I have always believed that education is not merely about producing good marks or results; it is about building good human beings.
                 </p>
-
                 <p>
-                  Equally vital is character. Through daily school life —
-                  whether in the classroom, on the sports ground, in karate
-                  practice, or on the cultural stage — we emphasize kindness,
-                  mutual respect, and resilience. We thank our parents for the
-                  trust they have placed in Universal Central School over the
-                  decades, and we remain dedicated to helping every child take
-                  their first steps with courage and purpose.
+                  From childhood, I carried a strong drive to grow in life and a wish to be useful to society. My love for education led me to begin by giving tuitions at a young age, and later I worked for some years in a private school. That experience, and my sense of responsibility for children&rsquo;s future, became the foundation of a simple but powerful dream: to make a meaningful difference in the lives of children through education.
+                </p>
+                <p>
+                  In 1994, I took the first step by establishing Universal Central School in Mahabubnagar. The journey was not easy &mdash; rented buildings, small rooms, limited facilities and many financial and administrative difficulties. But my belief in education kept me moving forward, and I accepted every situation life gave me as a blessing and an experience.
+                </p>
+                <p>
+                  My vision was to give children quality education, strong values, discipline and the confidence to face the world. To me, a school is not just a place where lessons are taught; it is where every child is shaped into a good human being, a person of values and a responsible citizen. Every child has unique potential. Our responsibility as educators is to recognise it, nurture it, and make sure no child falls behind.
+                </p>
+                <p>
+                  Over more than three decades, with determination, hard work and the support of parents, teachers and well-wishers, UCS has grown into an institution with its own identity and values. For me, the greatest achievement has never been buildings or infrastructure. It has been watching our students grow, achieve their dreams and make their mark in society &mdash; including alumni who now serve the nation in prestigious positions. Their success and the trust of parents are the greatest rewards I have received.
+                </p>
+                <p>
+                  My commitment remains the same. I want Universal Central School to embrace modern education and technology while staying firmly rooted in discipline, character and human values.
+                </p>
+                <p>
+                  To parents, I promise that we will continue to value your trust. To teachers, I ask you to remember that you are shaping generations. To students: dream big, work hard and never stop learning.
+                </p>
+                <p className="font-medium text-white">
+                  What I have built is not just a school building, but an educational family. UCS stands for education with values, excellence with discipline, and learning that prepares children for life. I started UCS with a dream in 1994; today it is a legacy built on the trust of generations of parents. My journey continues, and my dream is to take UCS to even greater heights.
                 </p>
               </div>
 
+              <details className="group mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <summary className="cursor-pointer text-sm font-semibold text-[#DFB76C]">
+                  తెలుగులో చదవండి &middot; Read in Telugu
+                </summary>
+                <div lang="te" className="mt-4 space-y-4 text-sm sm:text-base leading-loose text-white/80">
+                  <p className="font-semibold text-white">నా ఆశయం – నా జీవిత ప్రయాణం</p>
+                  <p>నా చిన్ననాటి నుంచే జీవితంలో ఎదగాలనే తపన, సమాజానికి ఉపయోగపడాలనే ఆశయం నాలో బలంగా ఉండేవి. విద్య పట్ల ఉన్న ఆసక్తితో చిన్నతనం నుంచే ట్యూషన్లు చెబుతూ నా ప్రయాణాన్ని ప్రారంభించాను. ఆ తర్వాత కొన్ని సంవత్సరాలు ప్రైవేట్ పాఠశాలలో పనిచేసి, విద్యారంగంలో అనుభవాన్ని సంపాదించుకున్నాను. ఆ అనుభవం, నా ఆశయాలు, పిల్లల భవిష్యత్తు పట్ల నాకున్న బాధ్యతే సొంతంగా ఒక పాఠశాలను స్థాపించాలనే ఆలోచనకు పునాది అయ్యాయి.</p>
+                  <p>1994లో యూనివర్సల్ సెంట్రల్ స్కూల్‌ను ప్రారంభించాను. ఆరంభం నుంచి ఈ ప్రయాణం ఎన్నో సవాళ్లతో కూడుకున్నది. అద్దె భవనాలు, చిన్న చిన్న గదులు, పరిమితమైన సౌకర్యాలు, ఎన్నో ఆర్థిక మరియు నిర్వహణపరమైన ఇబ్బందులు ఎదురైనా నా ఆశయానికి అవేవీ అడ్డుకాలేదు. జీవితంలో ఎదురైన ప్రతి పరిస్థితిని ఒక ఆశీర్వాదంగా, ఒక అనుభవంగా స్వీకరిస్తూ ముందుకు సాగాను.</p>
+                  <p>ఈ ప్రయాణంలో నాకు ఎన్నో కష్టాలు ఎదురైనా, అంతకంటే ఎక్కువ తీపి జ్ఞాపకాలు మిగిలాయి. నా దగ్గరకు వచ్చిన ప్రతి విద్యార్థికి మంచి విద్యను అందిస్తున్నాననే భావన, వారిలో వ్యక్తిత్వాన్ని, క్రమశిక్షణను, సంస్కారాన్ని పెంపొందిస్తున్నాననే సంతృప్తి నాకు ఎప్పుడూ గొప్ప బలాన్నిచ్చాయి.</p>
+                  <p>నా దృష్టిలో పాఠశాల అంటే కేవలం చదువు చెప్పే ప్రదేశం కాదు. ప్రతి విద్యార్థిని మంచి మనిషిగా, విలువలు కలిగిన వ్యక్తిగా, బాధ్యతగల పౌరుడిగా తీర్చిదిద్దే వేదిక. చదువులో ఏ విద్యార్థి వెనుకబడకూడదని, ప్రతి ఒక్కరికీ తగిన ప్రోత్సాహం, మార్గదర్శకత్వం అందాలని నేను ఎప్పుడూ కోరుకున్నాను. రేపటి సమాజానికి సేవ చేసే గుణాన్ని చిన్నప్పటి నుంచే విద్యార్థుల్లో పెంపొందించాలన్నదే నా ఆశయం.</p>
+                  <p>మూడు దశాబ్దాలకు పైగా సాగిన ఈ విద్యా ప్రయాణంలో ఎన్నో సమస్యలను ఎదుర్కొని, ఎన్నో అనుభవాలను గడించి, యూనివర్సల్ సెంట్రల్ స్కూల్‌ను మంచి విలువలు, నిబద్ధత కలిగిన విద్యాసంస్థగా తీర్చిదిద్దగలిగాను. మా విద్యార్థుల ఎదుగుదల, వారి విజయాలు, తల్లిదండ్రుల విశ్వాసం నాకు లభించిన గొప్ప బహుమతులు.</p>
+                  <p>భవిష్యత్తులో కూడా ఆధునిక విద్యా విధానాలను, సాంకేతిక పరిజ్ఞానాన్ని అందిపుచ్చుకుంటూ, నైతిక విలువలకు పెద్దపీట వేస్తూ మరెన్నో తరాల విద్యార్థుల భవిష్యత్తును తీర్చిదిద్దాలన్నదే నా ఆకాంక్ష.</p>
+                  <p>నేను నిర్మించింది కేవలం ఒక పాఠశాల భవనాన్ని కాదు; మంచి విద్యతో పాటు వ్యక్తిత్వం, సంస్కారం, మానవీయ విలువలను అందించే ఒక విద్యా కుటుంబాన్ని. అదే నా జీవిత ప్రయాణానికి అసలైన సార్థకత.</p>
+                </div>
+              </details>
+
               <div className="mt-6 sm:mt-8 border-t border-white/10 pt-5 sm:pt-6">
                 <p className="text-xs sm:text-sm font-semibold text-white">
-                  Office of the Principal
+                  Jamedar Pavan Kumar
                 </p>
                 <p className="text-[10px] sm:text-xs uppercase tracking-widest text-[#DFB76C]">
-                  Universal Central School, Mahabubnagar
+                  Founder &amp; Principal, Universal Central School, Mahabubnagar
                 </p>
               </div>
             </div>
